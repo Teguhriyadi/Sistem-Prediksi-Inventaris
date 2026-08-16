@@ -1,0 +1,974 @@
+/* =====================================================
+   Custom Styles SB Admin 2 - LINGGA
+   ===================================================== */
+
+/* --- Tabel --- */
+.table td,
+.table th {
+    vertical-align: middle !important;
+    padding: 0.55rem 0.75rem;
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+.table-sm td,
+.table-sm th {
+    padding: 0.4rem 0.6rem;
+}
+
+.text-sm {
+    font-size: 0.85rem !important;
+}
+
+.form-control-sm,
+.input-group-sm > .form-control,
+.input-group-sm > .input-group-prepend > .input-group-text,
+.input-group-sm > .input-group-append > .input-group-text,
+.btn-sm {
+    font-size: 0.85rem;
+}
+
+label.text-sm {
+    margin-bottom: 0.25rem;
+}
+
+/* --- Button Tabel (Kecil) --- */
+.btn-tabel {
+    padding: 0.2rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+    border-radius: 0.2rem !important;
+}
+
+/* --- Badge Status Stok --- */
+.badge-stok-aman {
+    background-color: #1cc88a;
+    color: #fff;
+    padding: 0.35em 0.6em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.35rem;
+    display: inline-block;
+}
+
+.badge-stok-tipis {
+    background-color: #f6c23e;
+    color: #fff;
+    padding: 0.35em 0.6em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.35rem;
+    display: inline-block;
+}
+
+.badge-stok-habis {
+    background-color: #e74a3b;
+    color: #fff;
+    padding: 0.35em 0.6em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.35rem;
+    display: inline-block;
+}
+
+/* --- Pagination Compact --- */
+.pagination-sm .page-link {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    border-radius: 0.2rem;
+}
+
+.pagination-sm .page-item:first-child .page-link {
+    border-top-left-radius: 0.2rem;
+    border-bottom-left-radius: 0.2rem;
+}
+
+.pagination-sm .page-item:last-child .page-link {
+    border-top-right-radius: 0.2rem;
+    border-bottom-right-radius: 0.2rem;
+}
+
+/* --- Custom Bar Chart CSS untuk Dashboard --- */
+.custom-bar-chart {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    height: 200px;
+    padding: 10px 5px 0;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.custom-bar-chart .bar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 30px;
+    position: relative;
+}
+
+.custom-bar-chart .bar-fill {
+    width: 80%;
+    max-width: 50px;
+    background: linear-gradient(180deg, #4e73df 0%, #224abe 100%);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s ease;
+    min-height: 4px;
+    position: relative;
+}
+
+.custom-bar-chart .bar-fill.success {
+    background: linear-gradient(180deg, #1cc88a 0%, #13855c 100%);
+}
+
+.custom-bar-chart .bar-fill.danger {
+    background: linear-gradient(180deg, #e74a3b 0%, #be2617 100%);
+}
+
+.custom-bar-chart .bar-fill.warning {
+    background: linear-gradient(180deg, #f6c23e 0%, #dda20a 100%);
+}
+
+.custom-bar-chart .bar-label {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #858796;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
+}
+
+.custom-bar-chart .bar-value {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: #5a5c69;
+    white-space: nowrap;
+}
+
+/* --- Sidebar Brand Icon (CSNA) --- */
+/* RULES:
+   - Expanded (tidak toggled)  : CSNA logo HIDDEN, text 4 baris VISIBLE
+   - Collapsed (ada .toggled)  : CSNA logo VISIBLE, text 4 baris HIDDEN
+*/
+
+.sidebar-brand {
+    height: auto !important;
+    min-height: 5.2rem;
+    padding: 0.8rem 0.6rem !important;
+}
+
+.sidebar-brand-icon {
+    transform: none !important;
+    color: #fff;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: opacity .2s ease;
+}
+
+.sidebar-brand-icon .csna-text {
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* EXPANDED (default) -> sembunyikan CSNA, hanya tampil text panjang */
+.sidebar:not(.toggled) .sidebar-brand-icon {
+    display: none !important;
+    opacity: 0;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.sidebar-brand-text {
+    display: block;
+    line-height: 1.2;
+    width: 100%;
+    transition: opacity .15s ease;
+}
+.sidebar-brand-text .brand-line-1 {
+    font-size: 0.88rem;
+    letter-spacing: 0.2px;
+    font-weight: 800;
+}
+.sidebar-brand-text .brand-line-2 {
+    font-size: 0.88rem;
+    letter-spacing: 0.2px;
+    margin-bottom: 0.15rem;
+    font-weight: 800;
+}
+.sidebar-brand-text .brand-line-3,
+.sidebar-brand-text .brand-line-4 {
+    font-size: 0.68rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* COLLAPSED (sidebar.toggled) -> text hilang, CSNA muncul ditengah */
+.sidebar.toggled .sidebar-brand-text {
+    display: none !important;
+    opacity: 0;
+    width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+.sidebar.toggled .sidebar-brand-icon {
+    display: flex !important;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto !important;
+    opacity: 1;
+}
+.sidebar.toggled .sidebar-brand {
+    min-height: 4.6rem;
+    justify-content: center;
+}
+
+.sidebar-dark .sidebar-brand {
+    color: #fff;
+}
+
+/* --- Card Shadow Compact --- */
+.card {
+    border-radius: 0.55rem;
+}
+
+.card-header {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* --- Alert Flash Message Simple --- */
+.alert {
+    padding: 0.65rem 1.1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.45rem;
+    font-size: 0.88rem;
+}
+
+/* --- Input & Form Compact --- */
+.form-group {
+    margin-bottom: 0.85rem;
+}
+
+.col-form-label {
+    padding-top: calc(0.4rem + 1px);
+    padding-bottom: calc(0.4rem + 1px);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* --- Responsive Table untuk Mobile --- */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table td.hide-mobile,
+    .table th.hide-mobile {
+        display: none;
+    }
+
+    .card-body {
+        padding: 0.9rem;
+    }
+
+    .page-header h1,
+    h1.h3 {
+        font-size: 1.3rem;
+    }
+
+    .custom-bar-chart {
+        height: 160px;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .table td.hide-mobile-sm,
+    .table th.hide-mobile-sm {
+        display: none;
+    }
+
+    .card-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start !important;
+    }
+
+    .card-header > div,
+    .card-header > a,
+    .card-header > h6 {
+        width: 100%;
+    }
+
+    .pagination-sm {
+        flex-wrap: wrap;
+        justify-content: center !important;
+    }
+}
+
+/* --- Misc --- */
+.badge-pill {
+    padding-right: 0.65em;
+    padding-left: 0.65em;
+    border-radius: 10rem;
+}
+
+.badge {
+    font-size: 72%;
+}
+
+.dropdown-item {
+    font-size: 0.87rem;
+    padding: 0.45rem 1.4rem;
+}
+
+.dropdown-divider {
+    margin: 0.3rem 0;
+}
+
+.bg-gradient-primary {
+    background-color: #2e59d9;
+    background-image: linear-gradient(180deg, #3a5fcd 0%, #1a3a9e 100%);
+    background-size: cover;
+}
+
+.bg-gradient-danger {
+    background-color: #e74a3b;
+    background-image: linear-gradient(180deg, #f05c4c 0%, #c23224 100%);
+    background-size: cover;
+}
+
+.border-left-danger {
+    border-left: 0.25rem solid #e74a3b !important;
+}
+
+/* Fix text overflow in table */
+.table {
+    table-layout: auto;
+}
+
+/* =====================================================
+   Grouped Bar Chart - Masuk vs Keluar (Modern CSS
+   ===================================================== */
+.grouped-bar {
+    position: relative;
+    width: 100%;
+    padding: 1rem 0 0 3rem;
+}
+
+.grouped-bar .gb-grid {
+    position: absolute;
+    inset: 0 0 1.8rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    border-left: 1px solid #e3e6f0;
+    border-bottom: 1px solid #e3e6f0;
+}
+.grouped-bar .gb-grid .gb-line {
+    border-top: 1px dashed #eaecf4;
+    position: relative;
+}
+.grouped-bar .gb-grid .gb-line .gb-y-label {
+    position: absolute;
+    left: -3rem;
+    top: -0.5rem;
+    width: 2.6rem;
+    text-align: right;
+    font-size: 0.7rem;
+    color: #858796;
+    font-weight: 600;
+}
+
+.grouped-bar .gb-body {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 6px;
+    height: 220px;
+    padding: 0 4px;
+}
+
+.grouped-bar .gb-col {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    position: relative;
+    min-width: 50px;
+}
+
+.grouped-bar .gb-bar {
+    width: 44%;
+    max-width: 28px;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    min-height: 3px;
+    transition: all .4s;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.06);
+}
+.grouped-bar .gb-bar.masuk {
+    background: linear-gradient(180deg, #4e73df 0%, #2e59d9 100%);
+}
+.grouped-bar .gb-bar.keluar {
+    background: linear-gradient(180deg, #1cc88a 0%, #149669 100%);
+}
+.grouped-bar .gb-bar .gb-val {
+    position: absolute;
+    top: -1.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #5a5c69;
+    white-space: nowrap;
+}
+
+.grouped-bar .gb-xlabel {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #858796;
+    padding-top: 0.5rem;
+    white-space: nowrap;
+}
+
+.gb-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+}
+.gb-legend > div {
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    color: #5a5c69;
+    font-weight: 600;
+}
+.gb-legend > div .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    margin-right: 0.4rem;
+}
+.gb-legend > div .sw.masuk { background: #4e73df; }
+.gb-legend > div .sw.keluar { background: #1cc88a; }
+
+.gb-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #5a5c69;
+    padding: 0.2rem 0.4rem;
+    margin-top: 0.3rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+.gb-summary-row span strong { color: #3a3b45; }
+.gb-summary-row .dot-masuk { color: #4e73df; }
+.gb-summary-row .dot-keluar { color: #1cc88a; }
+
+/* =====================================================
+   Pie Chart (CSS conic-gradient)
+   ===================================================== */
+.pie-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+}
+.pie-chart {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #f8f9fc;
+    position: relative;
+    border: 6px solid #fff;
+    box-shadow: 0 1px 6px rgba(58,59,69,0.08);
+    flex-shrink: 0;
+}
+.pie-chart::after {
+    content: "";
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 0 0 2px #eaecf4;
+}
+.pie-legend {
+    flex: 1 1 220px;
+}
+.pie-legend > div {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0;
+    font-size: 0.82rem;
+    color: #5a5c69;
+    border-bottom: 1px dashed #eaecf4;
+}
+.pie-legend > div:last-child { border-bottom: none; }
+.pie-legend .sw {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+}
+.pie-legend .txt { flex: 1; font-weight: 600; color: #3a3b45; }
+.pie-legend .nom { font-weight: 700; margin-left: 0.5rem; }
+
+/* =====================================================
+   Area / Line Chart CSS (SVG free)
+   ===================================================== */
+/* --- Wrapper utama line chart area + grid --- / / kasih padding kiri 2.8rem buat ruang label Y axis (angka satuan), bawah 1.2rem buat label X (bulan/tahun). Position relative biar element absolute didalamnya (grid line, label) bisa diposisikan bener. */
+.line-chart-wrap {
+    position: relative;
+    padding: 1rem 0 1.2rem 2.8rem;
+    width: 100%;
+}
+.line-chart-grid {
+    position: absolute;
+    inset: 1rem 0 1.8rem 2.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid #e3e6f0;
+    border-bottom: 1px solid #e3e6f0;
+}
+.line-chart-grid .l-line {
+    border-top: 1px dashed #eaecf4;
+    position: relative;
+}
+.line-chart-grid .l-line .l-y {
+    position: absolute;
+    left: -2.8rem;
+    top: -0.5rem;
+    width: 2.5rem;
+    text-align: right;
+    font-size: 0.7rem;
+    color: #858796;
+    font-weight: 600;
+}
+.line-chart-svg {
+    width: 100%;
+    height: 220px;
+    display: block;
+    overflow: visible;
+}
+.line-xlabel {
+    position: absolute;
+    bottom: 0;
+    font-size: 0.7rem;
+    color: #858796;
+    font-weight: 700;
+    transform: translateX(-50%);
+}
+
+.d-print-none { }
+.d-print-block { }
+
+/* =====================================================
+   Sidebar Toggle Button
+   ===================================================== */
+/* --- Tombol toggle close sidebar di paling bawah --- / / kasih lebar 2.6rem biar jari gampang diklik di mobile, background transparan putih 15% biar keliatan di sidebar gelap. Icon ≡ (hamburger) putihnya kita taroh ditengah pake pseudo ::before, gampang ga perlu import icon lagi. */
+.sidebar #sidebarToggle {
+    width: 2.6rem !important;
+    height: 2.6rem !important;
+    min-width: 2.6rem !important;
+    min-height: 2.6rem !important;
+    background: rgba(255,255,255,0.15) !important;
+    cursor: pointer !important;
+    position: relative !important;
+}
+/* --- Icon hamburger putih ditengah tombol toggle --- / / pake content "≡" + transform translate -50% supaya posisinya betul-betul ditengah secara vertikal dan horizontal, ga usah pake flex susah alignnya. */
+.sidebar #sidebarToggle::before {
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    color: #fff;
+    content: "≡";
+    font-weight: bold;
+    font-size: 1.4rem !important;
+    line-height: 1 !important;
+}
+/* --- Hover state tombol toggle --- / / opacity background naik jadi 25% pas cursor lewat, biar user tau ini bisa diklik. */
+.sidebar #sidebarToggle:hover {
+    background: rgba(255,255,255,0.25) !important;
+}
+body {
+    position: relative;
+}
+
+/* =====================================================
+   Print-friendly
+   ===================================================== */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background: transparent !important;
+    }
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+    .print-header h3 {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 18pt !important;
+        margin: 0 0 0.3cm 0 !important;
+        letter-spacing: 0.5px !important;
+    }
+    .sidebar, .topbar, .footer, .no-print,
+    .card-header .btn, .card-header a.btn,
+    .btn, [data-delete], .pagination, .page-link, .nav, .breadcrumb,
+    .alert, .flash-container, .toast,
+    th:last-child .aksi, td:last-child .btn-tabel,
+    .btn-tabel, .action-buttons, .aksi {
+        display: none !important;
+    }
+    #wrapper { overflow: visible !important; }
+    #content-wrapper { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+    .container-fluid { padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+    body { font-family: Georgia, "Times New Roman", Times, serif; background: #fff !important; color: #000 !important; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .table, .card-body { box-shadow: none !important; border: 1px solid #ccc !important; padding: 0.5rem !important; }
+    .card { margin-bottom: 0.5rem !important; break-inside: avoid; page-break-inside: avoid; }
+    .card-header { padding: 0.5rem 0.75rem !important; border-bottom: 1px solid #ccc !important; background: #f8f9fc !important; color: #000 !important; font-weight: bold; }
+    .table { width: 100% !important; border-collapse: collapse !important; margin: 0 !important; }
+    .table th, .table td { border: 1px solid #999 !important; padding: 0.3rem 0.4rem !important; font-size: 10pt; }
+    .table thead th { background: #eaecf4 !important; font-weight: bold !important; }
+    .bg-light, .card-header.py-3 { background: #eaecf4 !important; }
+    .text-success, .text-danger, .text-primary, .text-info, .text-warning, .badge { color: #000 !important; }
+    .badge { border: 1px solid #999 !important; background: #f8f9fc !important; padding: 0.1rem 0.3rem !important; display: inline-block !important; }
+    a { color: #000 !important; text-decoration: none !important; }
+    h1, h2, h3, h4, h5, h6 { color: #000 !important; }
+    table { page-break-inside: auto; }
+    tr, td, th { page-break-inside: avoid !important; }
+    thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
+    .d-print-none { display: none !important; }
+    .d-print-block { display: block !important; }
+    @page {
+        margin: 0.6cm !important;
+        size: A4 landscape;
+    }
+    /* Catetan: Chrome/Edge TIDAK support @page margin box ini. Alternatifnya kita pake document.title='' sebelum cetak di app.js. User juga bisa uncheck "Headers and footers" di dialog print kalo masih muncul URL nya */
+    /*
+    @page {
+        @top-left-corner { content: ""; }
+        @top-left { content: ""; }
+        @top-center { content: ""; }
+        @top-right { content: ""; }
+        @top-right-corner { content: ""; }
+        @bottom-left-corner { content: ""; }
+        @bottom-left { content: ""; }
+        @bottom-center { content: ""; }
+        @bottom-right { content: ""; }
+        @bottom-right-corner { content: ""; }
+    }
+    */
+}
+
+/* =====================================================
+   Select2 Overrides (cocok SB Admin 2 / Bootstrap 4, form-control-sm)
+   ===================================================== */
+select.select2 {
+    display: none !important;
+}
+.select2-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    display: block !important;
+}
+.select2-container .select2-selection--single {
+    height: calc(1.8125rem + 2px) !important;
+    border: 1px solid #d1d3e2 !important;
+    border-radius: 0.2rem !important;
+    background-color: #fff !important;
+    outline: none;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    padding-left: 0.5rem !important;
+    padding-right: 2rem !important;
+    line-height: 1.45 !important;
+    font-size: .875rem !important;
+    color: #6e707e !important;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+}
+.select2-container .select2-selection--single .select2-selection__placeholder {
+    color: #b7b9cc !important;
+    font-weight: 400 !important;
+}
+.select2-container .select2-selection--single .select2-selection__arrow {
+    height: calc(1.8125rem) !important;
+    right: 6px !important;
+    top: 1px !important;
+}
+.select2-container .select2-selection--single .select2-selection__arrow b {
+    border-color: #858796 transparent transparent transparent !important;
+    border-width: 5px 4px 0 4px !important;
+    margin-top: 1px !important;
+}
+.select2-container.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: transparent transparent #858796 transparent !important;
+    border-width: 0 4px 5px 4px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__clear {
+    color: #e74a3b !important;
+    font-weight: 700;
+    margin-right: 8px;
+    font-size: .9rem;
+}
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container:hover .select2-selection--single {
+    border-color: #bac8f3 !important;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(78,115,223,.15) !important;
+}
+.select2-results__option {
+    padding: 0.5rem 0.75rem !important;
+    font-size: .875rem;
+    color: #5a5c69;
+}
+.select2-dropdown {
+    border: 1px solid #bac2d4 !important;
+    border-radius: 0.35rem !important;
+    box-shadow: 0 4px 12px rgba(58,59,69,0.08) !important;
+    padding: 0.25rem 0 !important;
+    font-size: .875rem;
+}
+.select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: #4e73df !important;
+    color: #fff !important;
+}
+.select2-search--dropdown .select2-search__field {
+    border: 1px solid #d1d3e2 !important;
+    border-radius: 0.2rem !important;
+    padding: 0.35rem 0.5rem !important;
+    font-size: .875rem !important;
+    outline: none;
+}
+.select2-search--dropdown .select2-search__field:focus {
+    border-color: #bac8f3;
+    box-shadow: 0 0 0 0.2rem rgba(78,115,223,.15);
+}
+
+/* =====================================================
+   SVG Smooth Line Chart Standard (Catmull-Rom / Cardinal Spline)
+   ===================================================== */
+/* --- Wrapper line chart versi SVG smooth --- / / padding 48px kiri buat label angka Y axis (satuan jumlah stok/barang), padding bawah 32px buat label bulan X axis, atas 16px biar angka nilai di point ga kepotong. Ini versi SVG custom yang lebih smooth dari CSS-only. */
+.line-chart-wrap {
+    position: relative;
+    padding-left: 48px;
+    padding-bottom: 32px;
+    padding-top: 16px;
+    width: 100%;
+}
+/* --- SVG canvas tempat gambar garis, area, dot point --- / / height fix 220px, overflow visible biar text value di atas point ga kepotong waktu lewat batas viewBox. Display block supaya ada line height nol. */
+.line-chart-svg {
+    width: 100%;
+    height: 220px;
+    display: block;
+    overflow: visible;
+}
+.line-grid {
+    stroke: #eaecf4;
+    stroke-width: 0.5;
+    stroke-dasharray: 2 2;
+}
+.line-y-label {
+    font-size: 0.7rem;
+    color: #858796;
+    font-weight: bold;
+}
+.line-xlabel {
+    font-size: 0.7rem;
+    color: #858796;
+    font-weight: bold;
+}
+.line-series {
+    fill: url(#areaGrad);
+    stroke: #4e73df;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.line-series-nofill {
+    fill: none;
+    stroke: #4e73df;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.line-point {
+    fill: #fff;
+    stroke: #4e73df;
+    stroke-width: 1;
+}
+.line-point-val {
+    font-size: 0.6rem;
+    color: #5a5c69;
+    font-weight: bold;
+}
+
+/* =====================================================
+   Card Form Tambah / Edit - Full Width, responsive
+   ===================================================== */
+.form-card-wrap {
+    display: block;
+    width: 100%;
+}
+.form-card-wrap > .card {
+    width: 100% !important;
+}
+.form-card-wrap .card-body {
+    padding: 1.1rem 1.1rem 1rem 1.1rem;
+}
+@media (min-width: 768px) {
+    .form-card-wrap .card-body { padding: 1.2rem 1.35rem 1.1rem; }
+}
+@media (min-width: 1200px) {
+    .form-card-wrap .card-body { padding: 1.35rem 1.6rem 1.25rem; }
+}
+
+.form-card-wrap .card-header {
+    padding: 0.8rem 1.1rem;
+}
+@media (min-width: 992px) {
+    .form-card-wrap .card-header { padding: 0.9rem 1.35rem; }
+}
+
+.form-card-wrap .row,
+.form-card-wrap .form-row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+.form-card-wrap .row > [class*='col-'],
+.form-card-wrap .form-row > [class*='col-'] {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.form-card-wrap label {
+    margin-bottom: 0.35rem !important;
+}
+
+/* Hilangkan justify-content-center yang memaksa padding samping lebar di form */
+.content-area > .row.justify-content-center.form-card-wrap {
+    justify-content: normal !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+.content-area > .row.justify-content-center.form-card-wrap > [class*='col-'] {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+}
+@media (min-width: 1200px) {
+    .content-area > .row.justify-content-center.form-card-wrap > [class*='col-'] {
+        max-width: 97% !important;
+        flex: 0 0 97% !important;
+        margin: 0 auto;
+    }
+}
+
+/* =====================================================
+   CUSTOM FORM VALIDATION (bukan HTML5 default)
+   ===================================================== */
+.form-control.is-invalid-input,
+.select2-container.is-invalid-input .select2-selection--single,
+.custom-file-input.is-invalid-input,
+textarea.is-invalid-input {
+    border-color: #e74a3b !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 0.2rem rgba(231, 74, 59, 0.15) !important;
+}
+
+.invalid-feedback-custom {
+    display: none;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #e74a3b;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.invalid-feedback-custom.show {
+    display: block;
+}
+
+select.is-invalid-input + .select2-container .select2-selection--single {
+    border-color: #e74a3b !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 0.2rem rgba(231, 74, 59, 0.15) !important;
+}
+
+.form-group .form-label {
+    margin-bottom: 0.3rem;
+}
+
+/* Highlight singkat pertama error saat submit */
+.invalid-feedback-custom.show + * { /* noop */ }
+.is-invalid-input:focus,
+select.is-invalid-input:focus {
+    outline: none;
+}
+

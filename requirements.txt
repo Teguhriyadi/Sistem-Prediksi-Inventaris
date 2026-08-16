@@ -1,0 +1,32 @@
+============================================
+SISTEM MANAJEMEN INVENTARIS BARANG
+PT Cybersmart Network Asia - Service Point Cirebon
+============================================
+
+--- SERVER REQUIREMENTS ---
+PHP Version         : >= 7.4
+Database            : MySQL >= 5.7 atau MariaDB >= 10.3
+Web Server          : Apache 2.4+ / Nginx 1.18+
+
+--- PHP EXTENSIONS ---
+mysqli              : Koneksi database MySQL
+pdo_mysql           : Alternatif PDO untuk MySQL
+mbstring            : Manipulasi string multibyte
+json                : Encode/decode JSON
+gd                  : Pengolahan gambar (jika upload gambar barang)
+fileinfo            : Deteksi tipe file upload
+openssl             : Enkripsi & keamanan
+session             : Manajemen session login
+zip                 : Ekspor laporan (opsional)
+
+--- BROWSER COMPATIBILITY ---
+Chrome              : >= 90
+Firefox             : >= 88
+Safari              : >= 14
+Edge                : >= 90
+
+--- PERMISSIONS ---
+- assets/img/       : Write (upload gambar barang)
+- modules/          : Read
+- process/          : Read
+- config/           : Read

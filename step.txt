@@ -1,0 +1,211 @@
+============================================
+ALUR KERJA SISTEM MANAJEMEN INVENTARIS BARANG
+PT Cybersmart Network Asia - Service Point Cirebon
+============================================
+
+--- MODUL 1 : AUTENTIKASI (LOGIN) ---
+1. User membuka halaman login melalui browser.
+2. Sistem menampilkan form login (username + password).
+3. User memasukkan username dan password.
+4. Sistem memverifikasi kredensial ke tabel users.
+5. Jika data valid:
+   - Sistem membuat session user.
+   - Mencatat aktivitas login ke log_aktivitas.
+   - Mengarahkan ke halaman dashboard sesuai role (SPL / Teknisi).
+6. Jika data tidak valid:
+   - Sistem menampilkan pesan login gagal.
+   - User mencoba login ulang.
+
+--- MODUL 2 : DASHBOARD ---
+1. User (SPL / Teknisi) berhasil masuk ke dashboard.
+2. Sistem menampilkan ringkasan:
+   - Total jumlah data barang.
+   - Stok total barang (keseluruhan).
+   - Jumlah barang dengan stok menipis (<= stok_minimum).
+   - Jumlah transaksi masuk dan keluar bulan ini.
+   - Widget grafik riwayat masuk/keluar 6 bulan terakhir.
+3. SPL melihat ringkasan monitoring keseluruhan.
+4. Teknisi dapat melihat ringkasan tugas harian dan shortcut menu.
+
+--- MODUL 3 : MANAJEMEN DATA BARANG ---
+3.1 Menambah Data Barang
+   1. User masuk ke menu Data Barang > Tambah Barang.
+   2. Sistem menampilkan form isian data barang.
+   3. User mengisi: kode_barang, nama_barang, kategori, satuan, harga_beli,
+      harga_jual, stok_awal, stok_minimum, stok_maksimum, lokasi_rak,
+      deskripsi, dan upload gambar (jika ada).
+   4. User klik tombol Simpan.
+   5. Sistem memvalidasi input (kode unik, angka tidak minus, wajib diisi).
+   6. Jika valid: data disimpan ke tabel barang, stok_awal dimasukkan,
+      log_aktivitas ditulis, notifikasi sukses muncul.
+   7. Jika tidak valid: sistem menampilkan pesan error field mana yang salah.
+
+3.2 Mengubah Data Barang
+   1. User buka daftar Data Barang.
+   2. Klik tombol Edit pada barang yang diinginkan.
+   3. Form edit muncul dengan data lama yang sudah terisi.
+   4. User ubah field yang perlu diperbarui.
+   5. Klik Simpan.
+   6. Sistem validasi, update data ke tabel barang, tulis log_aktivitas.
+   7. Kembali ke daftar dengan notifikasi sukses.
+
+3.3 Menghapus Data Barang
+   1. User buka daftar Data Barang.
+   2. Klik tombol Hapus pada barang yang diinginkan.
+   3. Sistem menampilkan konfirmasi hapus (alert modal).
+   4. User klik Ya, Hapus.
+   5. Sistem cek apakah barang pernah masuk transaksi:
+      - Jika pernah: tolak hapus, munculkan pesan "Barang memiliki
+        riwayat transaksi, nonaktifkan saja / ubah status".
+      - Jika belum: hapus data dari tabel barang, tulis log_aktivitas.
+   6. Daftar barang refresh dengan notifikasi sukses.
+
+3.4 Melihat Daftar & Detail Barang
+   1. User buka menu Data Barang.
+   2. Sistem menampilkan tabel daftar barang: kode, nama, kategori,
+      stok, satuan, aksi.
+   3. User bisa filter berdasarkan kategori, search nama/kode barang,
+      sorting kolom, pagination.
+   4. Klik nama barang untuk melihat detail lengkap + riwayat transaksi
+      barang tersebut.
+
+--- MODUL 4 : TRANSAKSI BARANG MASUK ---
+4.1 Mencatat Barang Masuk
+   1. User buka menu Transaksi > Barang Masuk > Tambah.
+   2. Sistem membuat kode_transaksi otomatis (contoh: BM-YYYYMMDD-001).
+   3. User isi: tanggal_masuk, pilih supplier, pilih barang,
+      jumlah_masuk, harga_satuan, no_surat_jalan, catatan.
+   4. Klik Simpan.
+   5. Sistem hitung total_harga = jumlah_masuk * harga_satuan.
+   6. Validasi input (jumlah > 0, barang dan supplier terdaftar).
+   7. Simpan ke transaksi_masuk.
+   8. TRIGGER berjalan otomatis:
+      - stok barang bertambah sesuai jumlah_masuk.
+      - riwayat_stok periode bulan tersebut di-update jumlah_masuk.
+   9. Tuliskan log_aktivitas, tampilkan notifikasi sukses.
+
+4.2 Melihat & Mencetak Daftar Barang Masuk
+   1. Buka menu Barang Masuk.
+   2. Tampil tabel daftar filterable by tanggal range, supplier, barang.
+   3. User bisa cetak surat jalan / ekspor ke Excel/PDF.
+
+--- MODUL 5 : TRANSAKSI BARANG KELUAR ---
+5.1 Mencatat Barang Keluar
+   1. User buka menu Transaksi > Barang Keluar > Tambah.
+   2. Sistem buat kode_transaksi otomatis (BK-YYYYMMDD-001).
+   3. User isi: tanggal_keluar, pilih barang, jumlah_keluar,
+      tujuan (service mana/lokasi mana), penerima, no_permintaan,
+      catatan.
+   4. Klik Simpan.
+   5. Sistem validasi:
+      - jumlah_keluar > 0.
+      - jumlah_keluar <= stok saat ini (jika melebihi tampilkan
+        peringatan "Stok tidak mencukupi").
+   6. Simpan ke transaksi_keluar.
+   7. TRIGGER berjalan otomatis:
+      - stok barang berkurang sesuai jumlah_keluar.
+      - riwayat_stok periode bulan tersebut update jumlah_keluar.
+   8. Tuliskan log_aktivitas, notifikasi sukses.
+
+5.2 Jika Stok Menipis / Habis
+   - Setelah transaksi simpan, sistem cek:
+     IF stok <= stok_minimum → tampilkan badge "Stok Menipis" dan
+     kirim notifikasi visual di dashboard untuk SPL.
+
+--- MODUL 6 : MONITORING STOK REAL TIME ---
+1. Setiap user buka dashboard atau menu Data Barang.
+2. Sistem mengambil kolom stok dari tabel barang secara LIVE.
+3. Untuk tiap barang ditampilkan status badge:
+   - Hijau (Aman) jika stok > stok_minimum.
+   - Kuning (Menipis) jika 0 < stok <= stok_minimum.
+   - Merah (Habis) jika stok = 0.
+4. SPL dapat filter hanya barang "Menipis / Habis" untuk tindak
+   lanjut pengadaan.
+
+--- MODUL 7 : PREDIKSI KEBUTUHAN STOK (SIMPLE MOVING AVERAGE) ---
+7.1 Prinsip Perhitungan SMA
+   - Data historis diambil dari tabel riwayat_stok (jumlah_keluar
+     per periode bulan) selama n periode terakhir.
+   - Rumus:
+       SMA = (Jumlah Keluar t-1 + t-2 + ... + t-n) / n
+   - n = window_size (default 3, bisa dipilih user: 3 / 4 / 6 bulan).
+
+7.2 Menjalankan Prediksi
+   1. User (SPL) buka menu Prediksi Stok.
+   2. Pilih barang yang ingin diprediksi (atau "Semua Barang").
+   3. Tentukan window_size SMA (3/4/6 bulan).
+   4. Tentukan periode target prediksi (bulan & tahun berapa).
+   5. Klik tombol "Hitung Prediksi".
+   6. Sistem mengambil n jumlah_keluar terakhir dari riwayat_stok.
+   7. Hitung nilai_prediksi = rata-rata n periode tersebut.
+   8. Jika ada nilai aktual di periode prediksi (untuk uji akurasi):
+      - hitung error = nilai_aktual - nilai_prediksi.
+      - hitung abs_error = |error|.
+   9. Simpan hasilnya ke tabel prediksi.
+   10. Tampilkan tabel hasil: periode, jumlah_keluar_aktual,
+       nilai_prediksi, error, abs_error.
+   11. Tampilkan grafik garis: actual vs prediksi 6 periode terakhir +
+       prediksi periode depan.
+   12. Berikan rekomendasi teks: "Untuk periode X, disarankan
+       mengadakan minimal Y unit".
+
+7.3 Riwayat Hasil Prediksi
+   - Dapat diakses via menu yang sama, filter by barang & window_size,
+     sehingga SPL bisa track akurasi model prediksi dari waktu ke waktu.
+
+--- MODUL 8 : LAPORAN ---
+8.1 Laporan Data Barang
+   1. Buka menu Laporan > Data Barang.
+   2. Sistem generate daftar lengkap barang (stok, kategori, status
+      stok, lokasi rak) sesuai v_laporan_stok.
+   3. Bisa filter by kategori, status stok.
+   4. Tombol Cetak PDF / Ekspor Excel.
+
+8.2 Laporan Stok Barang
+   1. Buka menu Laporan > Stok Barang.
+   2. Pilih periode (bulan/tahun).
+   3. Sistem mengambil dari v_rekap_bulanan: stok_awal, masuk, keluar,
+      stok_akhir per barang.
+   4. Total baris akhir untuk total nilai inventaris (stok_akhir * harga_beli).
+   5. Cetak / ekspor.
+
+8.3 Laporan Transaksi Masuk
+   1. Pilih rentang tanggal dan supplier.
+   2. Tampil daftar transaksi masuk + total nilai pembelian.
+   3. Cetak / ekspor.
+
+8.4 Laporan Transaksi Keluar
+   1. Pilih rentang tanggal dan tujuan.
+   2. Tampil daftar transaksi keluar.
+   3. Cetak / ekspor.
+
+8.5 Laporan Prediksi & Evaluasi
+   1. Pilih barang, window_size, dan rentang periode.
+   2. Tampil hasil prediksi vs aktual, rata-rata error, MAE
+      (Mean Absolute Error).
+   3. SPL gunakan ini sebagai bahan evaluasi & keputusan pengadaan.
+
+--- MODUL 9 : KELOLA AKUN (USER) ---
+9.1 Hanya role SPL yang bisa akses.
+   1. SPL buka menu Kelola Akun.
+   2. Daftar user tampil (SPL & Teknisi).
+   3. Bisa Tambah Akun (form isian lengkap + pilih role).
+   4. Bisa Edit Akun (ubah nama, telepon, foto, status aktif/nonaktif).
+   5. Bisa Reset Password akun lain jika user lupa.
+   6. Bisa Hapus akun (kecuali akun sendiri yang sedang login).
+
+--- MODUL 10 : LOGOUT ---
+1. User klik menu Logout / profil > keluar.
+2. Sistem hapus session user.
+3. Catat waktu logout ke log_aktivitas.
+4. Redirect ke halaman login.
+
+--- CATATAN UMUM PERAN USER ---
+- SPL (Supervisor / Penanggung Jawab Logistik):
+  Akses SEMUA modul, termasuk Kelola Akun, Prediksi, Laporan penuh,
+  Monitoring keseluruhan stok & evaluasi.
+- Teknisi:
+  Akses: Dashboard, Data Barang (read + tambah/edit sesuai
+  kebutuhan), Transaksi Masuk, Transaksi Keluar, Laporan terbatas
+  (cetak nota/surat jalan per transaksi yang dibuat). TIDAK bisa
+  akses Kelola Akun & Prediksi Stok detail evaluasi (hanya lihat).
