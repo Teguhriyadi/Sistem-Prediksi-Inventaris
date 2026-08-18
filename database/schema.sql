@@ -30,13 +30,13 @@ CREATE TABLE users (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------
--- TABEL 2 : kategori_barang
+-- TABEL 2 : tipe_barang
 -- -----------------------------------------------------------
-DROP TABLE IF EXISTS kategori_barang;
-CREATE TABLE kategori_barang (
+DROP TABLE IF EXISTS tipe_barang;
+CREATE TABLE tipe_barang (
     id              INT AUTO_INCREMENT PRIMARY KEY,
-    kode_kategori   VARCHAR(20)     NOT NULL UNIQUE,
-    nama_kategori   VARCHAR(100)    NOT NULL,
+    kode_tipe   VARCHAR(20)     NOT NULL UNIQUE,
+    nama_tipe   VARCHAR(100)    NOT NULL,
     deskripsi       TEXT            NULL,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -44,58 +44,37 @@ CREATE TABLE kategori_barang (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------
--- TABEL 3 : supplier
--- -----------------------------------------------------------
-DROP TABLE IF EXISTS supplier;
-CREATE TABLE supplier (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
-    kode_supplier   VARCHAR(20)     NOT NULL UNIQUE,
-    nama_supplier   VARCHAR(150)    NOT NULL,
-    alamat          TEXT            NULL,
-    no_telepon      VARCHAR(20)     NULL,
-    email           VARCHAR(100)    NULL,
-    nama_kontak     VARCHAR(100)    NULL,
-    created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
-                                    ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
--- -----------------------------------------------------------
--- TABEL 4 : barang (data master + stok realtime)
+-- TABEL 3 : barang (data master + stok realtime)
 -- -----------------------------------------------------------
 DROP TABLE IF EXISTS barang;
 CREATE TABLE barang (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     kode_barang     VARCHAR(30)     NOT NULL UNIQUE,
     nama_barang     VARCHAR(200)    NOT NULL,
-    id_kategori     INT             NOT NULL,
-    satuan          VARCHAR(30)     NOT NULL,
+    id_tipe     INT             NOT NULL,
     harga_beli      DECIMAL(15,2)   NOT NULL DEFAULT 0,
     harga_jual      DECIMAL(15,2)   NULL DEFAULT 0,
     stok            INT             NOT NULL DEFAULT 0,
     stok_minimum    INT             NOT NULL DEFAULT 0,
     stok_maksimum   INT             NULL DEFAULT 0,
-    lokasi_rak      VARCHAR(50)     NULL,
     deskripsi       TEXT            NULL,
-    gambar          VARCHAR(255)    NULL,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
                                     ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_kategori) REFERENCES kategori_barang(id)
+    FOREIGN KEY (id_tipe) REFERENCES tipe_barang(id)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_stok (stok),
-    INDEX idx_kategori (id_kategori)
+    INDEX idx_tipe (id_tipe)
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------
--- TABEL 5 : transaksi_masuk (barang masuk / pembelian)
+-- TABEL 4 : transaksi_masuk (barang masuk / pembelian)
 -- -----------------------------------------------------------
 DROP TABLE IF EXISTS transaksi_masuk;
 CREATE TABLE transaksi_masuk (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     kode_transaksi  VARCHAR(30)     NOT NULL UNIQUE,
     tanggal_masuk   DATE            NOT NULL,
-    id_supplier     INT             NULL,
     id_barang       INT             NOT NULL,
     jumlah_masuk    INT             NOT NULL,
     harga_satuan    DECIMAL(15,2)   NOT NULL DEFAULT 0,
@@ -106,8 +85,6 @@ CREATE TABLE transaksi_masuk (
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
                                     ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_supplier) REFERENCES supplier(id)
-        ON DELETE SET NULL ON UPDATE CASCADE,
     FOREIGN KEY (id_barang) REFERENCES barang(id)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     FOREIGN KEY (id_user) REFERENCES users(id)
@@ -117,7 +94,7 @@ CREATE TABLE transaksi_masuk (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------
--- TABEL 6 : transaksi_keluar (barang keluar / pemakaian)
+-- TABEL 5 : transaksi_keluar (barang keluar / pemakaian)
 -- -----------------------------------------------------------
 DROP TABLE IF EXISTS transaksi_keluar;
 CREATE TABLE transaksi_keluar (
@@ -181,7 +158,42 @@ CREATE TABLE prediksi (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------
--- TABEL 9 : log_aktivitas (audit trail)
+-- TABEL 9 : permintaan_barang (request barang dari Teknisi ke SPL)
+-- -----------------------------------------------------------
+DROP TABLE IF EXISTS permintaan_barang;
+CREATE TABLE permintaan_barang (
+    id                  INT AUTO_INCREMENT PRIMARY KEY,
+    kode_permintaan     VARCHAR(30)     NOT NULL UNIQUE,
+    tanggal_permintaan  DATE            NOT NULL,
+    id_user_pemohon     INT             NOT NULL,
+    id_barang           INT             NOT NULL,
+    jumlah_permintaan   INT             NOT NULL,
+    tujuan              VARCHAR(150)    NULL,
+    keterangan          TEXT            NULL,
+    status              ENUM('Pending','Disetujui','Ditolak') NOT NULL DEFAULT 'Pending',
+    id_user_validasi    INT             NULL,
+    tanggal_validasi    DATETIME        NULL,
+    catatan_validasi    TEXT            NULL,
+    id_transaksi_keluar INT             NULL,
+    created_at          DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at          DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                    ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_user_pemohon) REFERENCES users(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (id_barang) REFERENCES barang(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (id_user_validasi) REFERENCES users(id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (id_transaksi_keluar) REFERENCES transaksi_keluar(id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    INDEX idx_status (status),
+    INDEX idx_tanggal_permintaan (tanggal_permintaan),
+    INDEX idx_barang_permintaan (id_barang),
+    INDEX idx_pemohon (id_user_pemohon)
+) ENGINE=InnoDB;
+
+-- -----------------------------------------------------------
+-- TABEL 10 : log_aktivitas (audit trail)
 -- -----------------------------------------------------------
 DROP TABLE IF EXISTS log_aktivitas;
 CREATE TABLE log_aktivitas (
@@ -288,18 +300,16 @@ CREATE VIEW v_laporan_stok AS
 SELECT
     b.kode_barang,
     b.nama_barang,
-    k.nama_kategori,
-    b.satuan,
+    k.nama_tipe,
     b.stok,
     b.stok_minimum,
     CASE
         WHEN b.stok <= b.stok_minimum THEN 'Stok Menipis'
         WHEN b.stok = 0 THEN 'Stok Habis'
         ELSE 'Aman'
-    END AS status_stok,
-    b.lokasi_rak
+    END AS status_stok
 FROM barang b
-JOIN kategori_barang k ON k.id = b.id_kategori;
+JOIN tipe_barang k ON k.id = b.id_tipe;
 
 DROP VIEW IF EXISTS v_rekap_bulanan;
 CREATE VIEW v_rekap_bulanan AS
@@ -307,14 +317,14 @@ SELECT
     r.periode,
     b.kode_barang,
     b.nama_barang,
-    k.nama_kategori,
+    k.nama_tipe,
     r.stok_awal,
     r.jumlah_masuk,
     r.jumlah_keluar,
     r.stok_akhir
 FROM riwayat_stok r
 JOIN barang b ON b.id = r.id_barang
-JOIN kategori_barang k ON k.id = b.id_kategori;
+JOIN tipe_barang k ON k.id = b.id_tipe;
 
 -- ============================================================
 -- SEED DATA : Data awal untuk testing
@@ -324,24 +334,19 @@ INSERT INTO users (nama_lengkap, username, password, email, no_telepon, role) VA
 ('Admin SPL',       'spl',        '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'spl@csna.id', '081111111111', 'SPL'),
 ('Teknisi Utama',   'teknisi',    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teknisi@csna.id', '082222222222', 'Teknisi');
 
-INSERT INTO kategori_barang (kode_kategori, nama_kategori, deskripsi) VALUES
+INSERT INTO tipe_barang (kode_tipe, nama_tipe, deskripsi) VALUES
 ('KAT-001', 'Router',         'Perangkat jaringan router berbagai merk'),
 ('KAT-002', 'Switch',         'Switch hub jaringan manageable & unmanaged'),
 ('KAT-003', 'Kabel LAN',      'Kabel UTP, Fiber Optic, Patch cord'),
 ('KAT-004', 'Access Point',   'Perangkat WiFi Access Point indoor/outdoor'),
 ('KAT-005', 'Sparepart',      'Suku cadang perangkat jaringan');
 
-INSERT INTO supplier (kode_supplier, nama_supplier, alamat, no_telepon, email, nama_kontak) VALUES
-('SUP-001', 'PT Jaringan Nusantara',  'Jl. Raya Bandung No. 123',  '0221234567', 'sales@jaringan-nusantara.co.id', 'Budi Santoso'),
-('SUP-002', 'CV Teknindo Global',     'Jl. Sudirman No. 45 Jakarta','0219876543', 'info@teknindo-global.com',     'Ahmad Fauzi'),
-('SUP-003', 'Mitra Komputer Bandung', 'Jl. Braga No. 67 Bandung',   '0225678901', 'order@mitrakoputer.id',        'Siti Rahayu');
-
-INSERT INTO barang (kode_barang, nama_barang, id_kategori, satuan, harga_beli, harga_jual, stok, stok_minimum, stok_maksimum, lokasi_rak, deskripsi) VALUES
-('BRG-001', 'Router TP-Link TL-WR840N',  1, 'Unit', 250000,  350000,  25,  5, 50, 'A1-01', 'Router Wireless N 300Mbps'),
-('BRG-002', 'Router MikroTik RB941-2nD', 1, 'Unit', 580000,  750000,  12,  3, 30, 'A1-02', 'MikroTik hAP Lite 4 port'),
-('BRG-003', 'Switch 8 Port TP-Link SF1008D', 2, 'Unit', 180000, 260000, 40, 10, 80, 'B1-01', 'Switch 8 port 10/100 Mbps unmanaged'),
-('BRG-004', 'Kabel UTP CAT6 305m',       3, 'Box',  1250000, 1600000, 8, 2, 20, 'C2-05', 'Kabel LAN UTP Cat6 indoor 305 meter'),
-('BRG-005', 'Access Point TP-Link EAP225', 4, 'Unit', 950000, 1250000, 10, 3, 25, 'D1-03', 'Access Point Dual Band AC1200 Indoor'),
-('BRG-006', 'Patch Cord CAT6 1m',        3, 'Pcs',  25000,   40000,  150, 30, 300,'C1-10', 'Patch cord CAT6 1 meter jumper'),
-('BRG-007', 'Router Cisco ISR 4331',     1, 'Unit', 8500000, 10500000, 2, 1, 5, 'A2-10', 'Cisco ISR 4331 Enterprise Router'),
-('BRG-008', 'Switch 24 Port Managed SG350-28', 2, 'Unit', 3200000, 4200000, 5, 2, 15, 'B2-05', 'Cisco SG350-28 24 Port Gigabit Managed');
+INSERT INTO barang (kode_barang, nama_barang, id_tipe, harga_beli, harga_jual, stok, stok_minimum, stok_maksimum, deskripsi) VALUES
+('BRG-001', 'Router TP-Link TL-WR840N',  1, 250000,  350000,  25,  5, 50, 'Router Wireless N 300Mbps'),
+('BRG-002', 'Router MikroTik RB941-2nD', 1, 580000,  750000,  12,  3, 30, 'MikroTik hAP Lite 4 port'),
+('BRG-003', 'Switch 8 Port TP-Link SF1008D', 2, 180000, 260000, 40, 10, 80, 'Switch 8 port 10/100 Mbps unmanaged'),
+('BRG-004', 'Kabel UTP CAT6 305m',       3, 1250000, 1600000, 8, 2, 20, 'Kabel LAN UTP Cat6 indoor 305 meter'),
+('BRG-005', 'Access Point TP-Link EAP225', 4, 950000, 1250000, 10, 3, 25, 'Access Point Dual Band AC1200 Indoor'),
+('BRG-006', 'Patch Cord CAT6 1m',        3, 25000,   40000,  150, 30, 300, 'Patch cord CAT6 1 meter jumper'),
+('BRG-007', 'Router Cisco ISR 4331',     1, 8500000, 10500000, 2, 1, 5, 'Cisco ISR 4331 Enterprise Router'),
+('BRG-008', 'Switch 24 Port Managed SG350-28', 2, 3200000, 4200000, 5, 2, 15, 'Cisco SG350-28 24 Port Gigabit Managed');

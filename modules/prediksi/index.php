@@ -15,7 +15,7 @@ $per_page = 10;
 // Query barang buat dropdown select form hitung prediksi + form filter.
 // Dijalanin 2x (2 result set) karena yg pertama dipakai loop di form,
 // kedua disimpan ke array buat lookup nama barang di filter info.
-$sql_barang = "SELECT id, kode_barang, nama_barang, stok, satuan, stok_minimum FROM barang ORDER BY nama_barang";
+$sql_barang = "SELECT id, kode_barang, nama_barang, stok, stok_minimum FROM barang ORDER BY nama_barang";
 $res_barang = mysqli_query($conn, $sql_barang);
 $res_barang2 = mysqli_query($conn, $sql_barang);
 
@@ -37,7 +37,7 @@ $total_all_prediksi = (int)$agg['total_all_prediksi'];
 // ---- BANGUN REKOMENDASI PENGADAAN (UNIQUE PER BARANG PER PERIODE) ----
 // Query semua prediksi + barang, lalu di-loop unik (id_barang + periode_prediksi jadi key).
 // Kalo nilai_prediksi > stok sekarang, dimasukin ke $unique_rek buat ditampilin di card rekomendasi.
-$sql_rek_all = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok, b.satuan
+$sql_rek_all = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok
             FROM prediksi p
             LEFT JOIN barang b ON b.id = p.id_barang
             ORDER BY p.periode_prediksi DESC, p.id DESC";
@@ -95,7 +95,7 @@ $offset = ($page - 1) * $per_page;
 
 // ---- DATA SCREEN (LIMIT 10 PER HALAMAN) ----
 // Query buat tampilan user di browser, pake pagination LIMIT + OFFSET.
-$sql = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok, b.satuan
+$sql = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok
         FROM prediksi p
         LEFT JOIN barang b ON b.id = p.id_barang
         {$where_sql}
@@ -110,7 +110,7 @@ $result = mysqli_stmt_get_result($stmt);
 
 // ---- DATA PRINT (SEMUA DATA TANPA LIMIT) ----
 // Query SAMA filter tapi tanpa LIMIT, biar kalo cetak PDF semua riwayat prediksi keluar lengkap.
-$sql_print = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok, b.satuan
+$sql_print = "SELECT p.*, b.nama_barang, b.kode_barang, b.stok
               FROM prediksi p
               LEFT JOIN barang b ON b.id = p.id_barang
               {$where_sql}
@@ -157,7 +157,7 @@ function build_query($page_num) {
                         <?php foreach ($barang_list as $brg): ?>
                             <option value="<?= $brg['id'] ?>">
                                 <?= htmlspecialchars($brg['kode_barang']) ?> - <?= htmlspecialchars($brg['nama_barang']) ?>
-                                (Stok: <?= $brg['stok'] ?> <?= $brg['satuan'] ?>)
+                                (Stok: <?= $brg['stok'] ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -232,17 +232,17 @@ function build_query($page_num) {
                                 <div class="row text-sm no-gutters">
                                     <div class="col-6">
                                         <div class="text-muted">Stok Sekarang</div>
-                                        <div class="font-weight-bold"><?= number_format($ur['stok'], 0, ',', '.') ?> <?= htmlspecialchars($ur['satuan']) ?></div>
+                                        <div class="font-weight-bold"><?= number_format($ur['stok'], 0, ',', '.') ?></div>
                                     </div>
                                     <div class="col-6">
                                         <div class="text-muted">Prediksi (<?= format_periode($ur['periode_prediksi']) ?>)</div>
-                                        <div class="font-weight-bold text-primary"><?= number_format($ur['nilai_prediksi'], 0, ',', '.') ?> <?= htmlspecialchars($ur['satuan']) ?></div>
+                                        <div class="font-weight-bold text-primary"><?= number_format($ur['nilai_prediksi'], 0, ',', '.') ?></div>
                                     </div>
                                 </div>
                                 <div class="mt-2 pt-2 border-top">
                                     <div class="text-xs font-weight-bold text-danger">
                                         <i class="fas fa-arrow-up mr-1"></i>
-                                        Kekurangan: <?= number_format($ur['nilai_prediksi'] - $ur['stok'], 0, ',', '.') ?> <?= htmlspecialchars($ur['satuan']) ?>
+                                        Kekurangan: <?= number_format($ur['nilai_prediksi'] - $ur['stok'], 0, ',', '.') ?>
                                     </div>
                                 </div>
                             </div>
@@ -340,7 +340,7 @@ function build_query($page_num) {
                                 <td class="text-center"><?= $no ?></td>
                                 <td>
                                     <div class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></div>
-                                    <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?> · Stok: <?= $row['stok'] ?> <?= $row['satuan'] ?></small>
+                                    <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?> · Stok: <?= $row['stok'] ?></small>
                                 </td>
                                 <td><?= format_periode($row['periode_prediksi']) ?></td>
                                 <td class="text-center"><?= $row['window_size'] ?> bulan</td>
@@ -401,7 +401,7 @@ function build_query($page_num) {
                                 <td class="text-center"><?= $no_print ?></td>
                                 <td>
                                     <div class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></div>
-                                    <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?> · Stok: <?= $row['stok'] ?> <?= $row['satuan'] ?></small>
+                                    <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?> · Stok: <?= $row['stok'] ?></small>
                                 </td>
                                 <td><?= format_periode($row['periode_prediksi']) ?></td>
                                 <td class="text-center"><?= $row['window_size'] ?> bulan</td>

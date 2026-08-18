@@ -13,9 +13,9 @@ if ($tgl_end) $where[] = "tk.tanggal_keluar <= '{$tgl_end}'";
 $where_sql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
 // ---- DATA PRINT (SEMUA DATA TANPA LIMIT) ----
-// query join transaksi keluar sama buat ambil kode, nama barang, satuan.
+// query join transaksi keluar sama buat ambil kode, nama barang.
 // laporan ga dipaginate, jadi result ini dipake buat screen view sama print sekaligus.
-$sql = "SELECT tk.*, b.kode_barang, b.nama_barang, b.satuan
+$sql = "SELECT tk.*, b.kode_barang, b.nama_barang
         FROM transaksi_keluar tk
         LEFT JOIN barang b ON b.id = tk.id_barang
         {$where_sql}
@@ -88,7 +88,6 @@ mysqli_data_seek($result, 0);
                         <th>Tanggal</th>
                         <th>Nama Barang</th>
                         <th class="text-right">Jumlah</th>
-                        <th>Satuan</th>
                         <th>Tujuan</th>
                         <th>Penerima</th>
                         <th>No Permintaan</th>
@@ -107,7 +106,6 @@ mysqli_data_seek($result, 0);
                                 <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?></small>
                             </td>
                             <td class="text-right font-weight-bold text-danger"><?= number_format($row['jumlah_keluar'], 0, ',', '.') ?></td>
-                            <td><?= htmlspecialchars($row['satuan']) ?></td>
                             <td><?= htmlspecialchars($row['tujuan'] ?: '-') ?></td>
                             <td><?= htmlspecialchars($row['penerima'] ?: '-') ?></td>
                             <td><?= htmlspecialchars($row['no_permintaan'] ?: '-') ?></td>

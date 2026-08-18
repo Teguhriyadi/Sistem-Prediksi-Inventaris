@@ -1,7 +1,7 @@
 <?php
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-$sql = "SELECT tk.*, b.kode_barang, b.nama_barang, b.satuan, u.nama_lengkap AS nama_user
+$sql = "SELECT tk.*, b.kode_barang, b.nama_barang, u.nama_lengkap AS nama_user
         FROM transaksi_keluar tk
         LEFT JOIN barang b ON b.id = tk.id_barang
         LEFT JOIN users u ON u.id = tk.id_user
@@ -88,7 +88,7 @@ function format_indo($tanggal) {
                     <label class="col-sm-4 col-form-label text-sm font-weight-bold">Jumlah Keluar</label>
                     <div class="col-sm-8">
                         <p class="form-control-static text-sm">
-                            <span class="badge badge-danger"><?= number_format($row['jumlah_keluar'], 0, ',', '.') ?> <?= htmlspecialchars($row['satuan']) ?></span>
+                            <span class="badge badge-danger"><?= number_format($row['jumlah_keluar'], 0, ',', '.') ?></span>
                         </p>
                     </div>
                 </div>

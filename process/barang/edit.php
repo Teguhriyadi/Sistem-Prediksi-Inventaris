@@ -28,17 +28,13 @@ try {
 
     $kode = escape($data['kode_barang']);
     $nama = escape($data['nama_barang']);
-    $id_kategori = (int)$data['id_kategori'];
-    $satuan = escape($data['satuan']);
-    $harga_beli = $data['harga_beli'] !== '' ? (float)$data['harga_beli'] : 0;
-    $harga_jual = $data['harga_jual'] !== '' ? (float)$data['harga_jual'] : 0;
+    $id_tipe = (int)$data['id_tipe'];
     $stok = $data['stok'] !== '' ? (int)$data['stok'] : 0;
     $stok_minimum = $data['stok_minimum'] !== '' ? (int)$data['stok_minimum'] : 0;
     $stok_maksimum = $data['stok_maksimum'] !== '' ? (int)$data['stok_maksimum'] : 0;
-    $lokasi_rak = escape($data['lokasi_rak']);
     $deskripsi = escape($data['deskripsi']);
 
-    $sql = "UPDATE barang SET kode_barang = '$kode', nama_barang = '$nama', id_kategori = $id_kategori, satuan = '$satuan', harga_beli = $harga_beli, harga_jual = $harga_jual, stok = $stok, stok_minimum = $stok_minimum, stok_maksimum = $stok_maksimum, lokasi_rak = '$lokasi_rak', deskripsi = '$deskripsi' WHERE id = $id";
+    $sql = "UPDATE barang SET kode_barang = '$kode', nama_barang = '$nama', id_tipe = $id_tipe, stok = $stok, stok_minimum = $stok_minimum, stok_maksimum = $stok_maksimum, deskripsi = '$deskripsi' WHERE id = $id";
     query($sql);
 
     log_aktivitas('Edit', 'barang', $id, 'Edit barang: ' . $nama);

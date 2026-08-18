@@ -2,8 +2,8 @@
 // ---- VALIDASI PARAMETER GET FILTER / PENCARIAN ----
 // tanggal start-end, search multi kolom (kode transaksi, nama barang, tujuan, penerima, no permintaan).
 // page default 1, per_page 10 baris per halaman.
-$tgl_start = isset($_GET['tgl_start']) ? $_GET['tgl_start'] : '';
-$tgl_end = isset($_GET['tgl_end']) ? $_GET['tgl_end'] : '';
+$tgl_start = isset($_GET['tgl_start']) ? $_GET['tgl_start'] : date('Y-m-01');
+$tgl_end = isset($_GET['tgl_end']) ? $_GET['tgl_end'] : date('Y-m-t');
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $per_page = 10;
@@ -70,7 +70,7 @@ $offset = ($page - 1) * $per_page;
 
 // ---- DATA SCREEN (DENGAN LIMIT HALAMAN) ----
 // Query buat tampilan browser, ada LIMIT + OFFSET, 10 data per halaman biar ga lambat.
-$sql = "SELECT tk.*, b.nama_barang, b.satuan
+$sql = "SELECT tk.*, b.nama_barang
         FROM transaksi_keluar tk
         LEFT JOIN barang b ON b.id = tk.id_barang
         {$where_sql}
@@ -176,7 +176,6 @@ $search_text = $search ? 'Pencarian: "' . htmlspecialchars($search) . '"' : '';
                         <th>Tanggal</th>
                         <th>Nama Barang</th>
                         <th class="text-right">Jumlah</th>
-                        <th>Satuan</th>
                         <th>Tujuan</th>
                         <th>Penerima</th>
                         <th>No Permintaan</th>
@@ -186,7 +185,7 @@ $search_text = $search ? 'Pencarian: "' . htmlspecialchars($search) . '"' : '';
                 <tbody>
                     <?php if ($total_data === 0): ?>
                         <tr>
-                            <td colspan="10" class="text-center text-muted py-4">Tidak ada data transaksi keluar.</td>
+                            <td colspan="9" class="text-center text-muted py-4">Tidak ada data transaksi keluar.</td>
                         </tr>
                     <?php else: ?>
                         <?php $no = $offset + 1; ?>
@@ -197,7 +196,6 @@ $search_text = $search ? 'Pencarian: "' . htmlspecialchars($search) . '"' : '';
                                 <td><?= format_indo($row['tanggal_keluar']) ?></td>
                                 <td><?= htmlspecialchars($row['nama_barang']) ?></td>
                                 <td class="text-right"><?= number_format($row['jumlah_keluar'], 0, ',', '.') ?></td>
-                                <td><?= htmlspecialchars($row['satuan']) ?></td>
                                 <td><?= htmlspecialchars($row['tujuan'] ?: '-') ?></td>
                                 <td><?= htmlspecialchars($row['penerima'] ?: '-') ?></td>
                                 <td><?= htmlspecialchars($row['no_permintaan'] ?: '-') ?></td>
@@ -210,7 +208,7 @@ $search_text = $search ? 'Pencarian: "' . htmlspecialchars($search) . '"' : '';
                         <tr class="bg-light font-weight-bold">
                             <td colspan="4" class="text-right">TOTAL</td>
                             <td class="text-right"><?= number_format($print_total_jumlah, 0, ',', '.') ?></td>
-                            <td colspan="4"></td>
+                            <td colspan="3"></td>
                             <td class="no-print d-print-none"></td>
                         </tr>
                     <?php endif; ?>

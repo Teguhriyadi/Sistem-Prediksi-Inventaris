@@ -7,12 +7,12 @@ $periode = $bulan . '-01';
 
 // ---- BUILD WHERE + DATA PRINT SEMUA RIWAYAT STOK ----
 // where clause pake DATE_FORMAT(r.periode, '%Y-%m') biar cocok dengan format bulan dari input.
-// Join barang + kategori buat ambil nama barang, kategori, satuan.
+// Join barang + tipe buat ambil nama barang, tipe.
 // Tanpa LIMIT soalnya laporan rekap stok harus lengkap waktu dicetak PDF.
-$sql = "SELECT r.*, b.kode_barang, b.nama_barang, k.nama_kategori, b.satuan
+$sql = "SELECT r.*, b.kode_barang, b.nama_barang, k.nama_tipe
         FROM riwayat_stok r
         LEFT JOIN barang b ON b.id = r.id_barang
-        LEFT JOIN kategori_barang k ON k.id = b.id_kategori
+        LEFT JOIN tipe_barang k ON k.id = b.id_tipe
         WHERE DATE_FORMAT(r.periode, '%Y-%m') = '{$bulan}'
         ORDER BY b.nama_barang";
 $result = mysqli_query($conn, $sql);
@@ -83,8 +83,7 @@ $periodeBulan = $tgl_indo($bulan);
                         <th>No</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
-                        <th>Kategori</th>
-                        <th>Satuan</th>
+                        <th>Tipe</th>
                         <th class="text-right">Stok Awal</th>
                         <th class="text-right">Masuk</th>
                         <th class="text-right">Keluar</th>
@@ -104,8 +103,7 @@ $periodeBulan = $tgl_indo($bulan);
                             <td class="text-center"><?= $no++ ?></td>
                             <td><?= htmlspecialchars($row['kode_barang']) ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></td>
-                            <td><?= htmlspecialchars($row['nama_kategori'] ?: '-') ?></td>
-                            <td><?= htmlspecialchars($row['satuan']) ?></td>
+                            <td><?= htmlspecialchars($row['nama_tipe'] ?: '-') ?></td>
                             <td class="text-right font-weight-bold"><?= number_format($row['stok_awal'], 0, ',', '.') ?></td>
                             <td class="text-right text-success font-weight-bold">+<?= number_format($row['jumlah_masuk'], 0, ',', '.') ?></td>
                             <td class="text-right text-danger font-weight-bold">-<?= number_format($row['jumlah_keluar'], 0, ',', '.') ?></td>
@@ -116,7 +114,7 @@ $periodeBulan = $tgl_indo($bulan);
                         <tr><td colspan="9" class="text-center text-muted py-4">Belum ada riwayat stok pada periode ini. Lakukan transaksi masuk/keluar terlebih dahulu.</td></tr>
                     <?php else: ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="5" class="text-right">TOTAL</td>
+                            <td colspan="4" class="text-right">TOTAL</td>
                             <td class="text-right"><?= number_format($tb_awal, 0, ',', '.') ?></td>
                             <td class="text-right text-success">+<?= number_format($tb_masuk, 0, ',', '.') ?></td>
                             <td class="text-right text-danger">-<?= number_format($tb_keluar, 0, ',', '.') ?></td>

@@ -1,20 +1,14 @@
 <?php
-$kategoriList = [];
-$resKat = mysqli_query($conn, "SELECT id, kode_kategori, nama_kategori FROM kategori_barang ORDER BY nama_kategori");
-while ($k = mysqli_fetch_assoc($resKat)) $kategoriList[] = $k;
-
-$satuanOptions = ['Unit', 'Pcs', 'Box', 'Pack', 'Buah', 'Meter', 'Rol', 'Set', 'Lusin', 'Kg'];
+$tipeList = [];
+$resKat = mysqli_query($conn, "SELECT id, kode_tipe, nama_tipe FROM tipe_barang ORDER BY nama_tipe");
+while ($k = mysqli_fetch_assoc($resKat)) $tipeList[] = $k;
 
 $kode_barang = '';
 $nama_barang = '';
-$id_kategori = '';
-$satuan = 'Unit';
-$harga_beli = '';
-$harga_jual = '';
+$id_tipe = '';
 $stok = '0';
 $stok_minimum = '0';
 $stok_maksimum = '0';
-$lokasi_rak = '';
 $deskripsi = '';
 ?>
 
@@ -43,37 +37,15 @@ $deskripsi = '';
                     </div>
                     <div class="form-row">
                         <div class="form-group col-md-6">
-                            <label class="small font-weight-bold">Kategori <span class="text-danger">*</span></label>
-                            <select name="id_kategori" class="form-control form-control-sm select2" required>
-                                <option value="">-- Pilih Kategori --</option>
-                                <?php foreach ($kategoriList as $k): ?>
-                                    <option value="<?= $k['id'] ?>" <?= $id_kategori == $k['id'] ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($k['kode_kategori']) ?> - <?= htmlspecialchars($k['nama_kategori']) ?>
+                            <label class="small font-weight-bold">Tipe Barang <span class="text-danger">*</span></label>
+                            <select name="id_tipe" class="form-control form-control-sm select2" required>
+                                <option value="">-- Pilih Tipe Barang --</option>
+                                <?php foreach ($tipeList as $k): ?>
+                                    <option value="<?= $k['id'] ?>" <?= $id_tipe == $k['id'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($k['kode_tipe']) ?> - <?= htmlspecialchars($k['nama_tipe']) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label class="small font-weight-bold">Satuan <span class="text-danger">*</span></label>
-                            <select name="satuan" class="form-control form-control-sm select2" required>
-                                <?php foreach ($satuanOptions as $s): ?>
-                                    <option value="<?= $s ?>" <?= $satuan == $s ? 'selected' : '' ?>><?= $s ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group col-md-4">
-                            <label class="small font-weight-bold">Harga Beli (Rp)</label>
-                            <input type="number" name="harga_beli" min="0" step="1" class="form-control form-control-sm" placeholder="Masukkan Harga Beli" value="<?= htmlspecialchars($harga_beli) ?>">
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label class="small font-weight-bold">Harga Jual (Rp)</label>
-                            <input type="number" name="harga_jual" min="0" step="1" class="form-control form-control-sm" placeholder="Masukkan Harga Jual" value="<?= htmlspecialchars($harga_jual) ?>">
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label class="small font-weight-bold">Lokasi Rak</label>
-                            <input type="text" name="lokasi_rak" class="form-control form-control-sm" value="<?= htmlspecialchars($lokasi_rak) ?>" placeholder="A1-01">
                         </div>
                     </div>
                     <div class="form-row">

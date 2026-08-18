@@ -965,6 +965,17 @@ select.is-invalid-input + .select2-container .select2-selection--single {
     margin-bottom: 0.3rem;
 }
 
+.card-hover {
+    transition: all .2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .35rem 1rem rgba(58, 59, 69, .15) !important;
+}
+.card-hover .card-body {
+    cursor: pointer;
+}
+
 /* Highlight singkat pertama error saat submit */
 .invalid-feedback-custom.show + * { /* noop */ }
 .is-invalid-input:focus,

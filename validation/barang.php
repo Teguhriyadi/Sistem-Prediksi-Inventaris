@@ -5,14 +5,10 @@ require_once __DIR__ . '/../config/helper.php';
 $rules = [
     'kode_barang' => ['required', 'unique:barang,kode_barang', 'max:30'],
     'nama_barang' => ['required', 'max:200'],
-    'id_kategori' => ['required', 'numeric'],
-    'satuan' => ['required'],
-    'harga_beli' => ['numeric', 'min:0'],
-    'harga_jual' => ['numeric', 'min:0'],
+    'id_tipe' => ['required', 'numeric'],
     'stok' => ['integer', 'min:0'],
     'stok_minimum' => ['integer', 'min:0'],
     'stok_maksimum' => ['integer', 'min:0'],
-    'lokasi_rak' => [],
     'deskripsi' => []
 ];
 

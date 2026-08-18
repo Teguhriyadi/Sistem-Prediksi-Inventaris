@@ -81,80 +81,41 @@ $routes = [
         'title' => 'Dashboard'
     ],
 
-    '/modules/kategori-barang/index' => [
-        'file' => __DIR__ . '/modules/kategori-barang/index.php',
+    '/modules/tipe-barang/index' => [
+        'file' => __DIR__ . '/modules/tipe-barang/index.php',
         'auth' => true,
         'layout' => true,
-        'title' => 'Kategori Barang'
+        'title' => 'Tipe Barang'
     ],
 
-    '/modules/kategori-barang/tambah' => [
-        'file' => __DIR__ . '/modules/kategori-barang/tambah.php',
+    '/modules/tipe-barang/tambah' => [
+        'file' => __DIR__ . '/modules/tipe-barang/tambah.php',
         'auth' => true,
         'layout' => true,
-        'title' => 'Tambah Kategori Barang'
+        'title' => 'Tambah Tipe Barang'
     ],
 
-    '/modules/kategori-barang/edit' => [
-        'file' => __DIR__ . '/modules/kategori-barang/edit.php',
+    '/modules/tipe-barang/edit' => [
+        'file' => __DIR__ . '/modules/tipe-barang/edit.php',
         'auth' => true,
         'layout' => true,
-        'title' => 'Edit Kategori Barang'
+        'title' => 'Edit Tipe Barang'
     ],
 
-    '/process/kategori-barang/tambah' => [
-        'file' => __DIR__ . '/process/kategori-barang/tambah.php',
+    '/process/tipe-barang/tambah' => [
+        'file' => __DIR__ . '/process/tipe-barang/tambah.php',
         'auth' => true,
         'layout' => false
     ],
 
-    '/process/kategori-barang/edit' => [
-        'file' => __DIR__ . '/process/kategori-barang/edit.php',
+    '/process/tipe-barang/edit' => [
+        'file' => __DIR__ . '/process/tipe-barang/edit.php',
         'auth' => true,
         'layout' => false
     ],
 
-    '/process/kategori-barang/hapus' => [
-        'file' => __DIR__ . '/process/kategori-barang/hapus.php',
-        'auth' => true,
-        'layout' => false
-    ],
-
-    '/modules/supplier/index' => [
-        'file' => __DIR__ . '/modules/supplier/index.php',
-        'auth' => true,
-        'layout' => true,
-        'title' => 'Supplier'
-    ],
-
-    '/modules/supplier/tambah' => [
-        'file' => __DIR__ . '/modules/supplier/tambah.php',
-        'auth' => true,
-        'layout' => true,
-        'title' => 'Tambah Supplier'
-    ],
-
-    '/modules/supplier/edit' => [
-        'file' => __DIR__ . '/modules/supplier/edit.php',
-        'auth' => true,
-        'layout' => true,
-        'title' => 'Edit Supplier'
-    ],
-
-    '/process/supplier/tambah' => [
-        'file' => __DIR__ . '/process/supplier/tambah.php',
-        'auth' => true,
-        'layout' => false
-    ],
-
-    '/process/supplier/edit' => [
-        'file' => __DIR__ . '/process/supplier/edit.php',
-        'auth' => true,
-        'layout' => false
-    ],
-
-    '/process/supplier/hapus' => [
-        'file' => __DIR__ . '/process/supplier/hapus.php',
+    '/process/tipe-barang/hapus' => [
+        'file' => __DIR__ . '/process/tipe-barang/hapus.php',
         'auth' => true,
         'layout' => false
     ],
@@ -368,6 +329,63 @@ $routes = [
         'auth' => true,
         'layout' => false,
         'role' => 'SPL'
+    ],
+
+    '/modules/permintaan-barang/index' => [
+        'file' => __DIR__ . '/modules/permintaan-barang/index.php',
+        'auth' => true,
+        'layout' => true,
+        'title' => 'Permintaan Barang Saya'
+    ],
+
+    '/modules/permintaan-barang/tambah' => [
+        'file' => __DIR__ . '/modules/permintaan-barang/tambah.php',
+        'auth' => true,
+        'layout' => true,
+        'title' => 'Buat Permintaan Barang'
+    ],
+
+    '/modules/permintaan-barang/detail' => [
+        'file' => __DIR__ . '/modules/permintaan-barang/detail.php',
+        'auth' => true,
+        'layout' => true,
+        'title' => 'Detail Permintaan Barang'
+    ],
+
+    '/process/permintaan-barang/tambah' => [
+        'file' => __DIR__ . '/process/permintaan-barang/tambah.php',
+        'auth' => true,
+        'layout' => false
+    ],
+
+    '/modules/validasi-permintaan/index' => [
+        'file' => __DIR__ . '/modules/validasi-permintaan/index.php',
+        'auth' => true,
+        'layout' => true,
+        'title' => 'Validasi Permintaan Barang',
+        'role' => 'SPL'
+    ],
+
+    '/modules/validasi-permintaan/detail' => [
+        'file' => __DIR__ . '/modules/validasi-permintaan/detail.php',
+        'auth' => true,
+        'layout' => true,
+        'title' => 'Validasi Permintaan',
+        'role' => 'SPL'
+    ],
+
+    '/process/validasi-permintaan/setujui' => [
+        'file' => __DIR__ . '/process/validasi-permintaan/setujui.php',
+        'auth' => true,
+        'layout' => false,
+        'role' => 'SPL'
+    ],
+
+    '/process/validasi-permintaan/tolak' => [
+        'file' => __DIR__ . '/process/validasi-permintaan/tolak.php',
+        'auth' => true,
+        'layout' => false,
+        'role' => 'SPL'
     ]
 
 ];
@@ -399,6 +417,20 @@ if ($route['auth'] && !auth()) {
  */
 if (isset($route['role']) && role() !== $route['role']) {
     redirect('/modules/dashboard');
+}
+
+if (role() === 'Teknisi') {
+    $allowedRoutes = [
+        '/modules/dashboard',
+        '/modules/permintaan-barang/index',
+        '/modules/permintaan-barang/tambah',
+        '/modules/permintaan-barang/detail',
+        '/process/permintaan-barang/tambah',
+        '/process/auth/logout'
+    ];
+    if (!in_array($request, $allowedRoutes)) {
+        redirect('/modules/dashboard');
+    }
 }
 
 /**

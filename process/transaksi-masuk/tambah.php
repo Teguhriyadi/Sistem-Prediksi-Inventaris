@@ -21,11 +21,8 @@ try {
 
     $kode_transaksi = generate_kode('BM', 'transaksi_masuk', 'kode_transaksi');
     $tanggal_masuk = escape($data['tanggal_masuk']);
-    $id_supplier = $data['id_supplier'] !== '' ? (int)$data['id_supplier'] : 'NULL';
     $id_barang = (int)$data['id_barang'];
     $jumlah_masuk = (int)$data['jumlah_masuk'];
-    $harga_satuan = $data['harga_satuan'] !== '' ? (float)$data['harga_satuan'] : 0;
-    $total_harga = $jumlah_masuk * $harga_satuan;
     $no_surat_jalan = escape($data['no_surat_jalan']);
     $catatan = escape($data['catatan']);
     $id_user = auth() ? (int)auth()['id'] : 0;
@@ -39,8 +36,8 @@ try {
     mysqli_begin_transaction($conn);
 
     try {
-        $sql = "INSERT INTO transaksi_masuk (kode_transaksi, tanggal_masuk, id_supplier, id_barang, jumlah_masuk, harga_satuan, total_harga, no_surat_jalan, catatan, id_user) VALUES (";
-        $sql .= "'$kode_transaksi', '$tanggal_masuk', $id_supplier, $id_barang, $jumlah_masuk, $harga_satuan, $total_harga, '$no_surat_jalan', '$catatan', $id_user)";
+        $sql = "INSERT INTO transaksi_masuk (kode_transaksi, tanggal_masuk, id_barang, jumlah_masuk, no_surat_jalan, catatan, id_user) VALUES (";
+        $sql .= "'$kode_transaksi', '$tanggal_masuk', $id_barang, $jumlah_masuk, '$no_surat_jalan', '$catatan', $id_user)";
         query($sql);
         $id_data = insert_id();
 

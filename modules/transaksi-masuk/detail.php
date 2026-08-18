@@ -1,9 +1,8 @@
 <?php
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-$sql = "SELECT tm.*, s.nama_supplier, s.kode_supplier, b.kode_barang, b.nama_barang, b.satuan, u.nama_lengkap AS nama_user
+$sql = "SELECT tm.*, b.kode_barang, b.nama_barang, u.nama_lengkap AS nama_user
         FROM transaksi_masuk tm
-        LEFT JOIN supplier s ON s.id = tm.id_supplier
         LEFT JOIN barang b ON b.id = tm.id_barang
         LEFT JOIN users u ON u.id = tm.id_user
         WHERE tm.id = {$id}";
@@ -54,18 +53,6 @@ function format_indo($tanggal) {
                     </div>
                 </div>
                 <div class="form-group row mb-2">
-                    <label class="col-sm-4 col-form-label text-sm font-weight-bold">Supplier</label>
-                    <div class="col-sm-8">
-                        <p class="form-control-static text-sm">
-                            <?php if ($row['nama_supplier']): ?>
-                                <?= htmlspecialchars($row['kode_supplier']) ?> - <?= htmlspecialchars($row['nama_supplier']) ?>
-                            <?php else: ?>
-                                <span class="text-muted">- (Tidak ada supplier)</span>
-                            <?php endif; ?>
-                        </p>
-                    </div>
-                </div>
-                <div class="form-group row mb-2">
                     <label class="col-sm-4 col-form-label text-sm font-weight-bold">No. Surat Jalan</label>
                     <div class="col-sm-8">
                         <p class="form-control-static text-sm"><?= htmlspecialchars($row['no_surat_jalan'] ?: '-') ?></p>
@@ -89,20 +76,8 @@ function format_indo($tanggal) {
                     <label class="col-sm-4 col-form-label text-sm font-weight-bold">Jumlah Masuk</label>
                     <div class="col-sm-8">
                         <p class="form-control-static text-sm">
-                            <span class="badge badge-info"><?= number_format($row['jumlah_masuk'], 0, ',', '.') ?> <?= htmlspecialchars($row['satuan']) ?></span>
+                            <span class="badge badge-info"><?= number_format($row['jumlah_masuk'], 0, ',', '.') ?></span>
                         </p>
-                    </div>
-                </div>
-                <div class="form-group row mb-2">
-                    <label class="col-sm-4 col-form-label text-sm font-weight-bold">Harga Satuan</label>
-                    <div class="col-sm-8">
-                        <p class="form-control-static text-sm">Rp <?= number_format($row['harga_satuan'], 0, ',', '.') ?></p>
-                    </div>
-                </div>
-                <div class="form-group row mb-2">
-                    <label class="col-sm-4 col-form-label text-sm font-weight-bold">Total Harga</label>
-                    <div class="col-sm-8">
-                        <p class="form-control-static text-sm font-weight-bold text-primary">Rp <?= number_format($row['total_harga'], 0, ',', '.') ?></p>
                     </div>
                 </div>
             </div>

@@ -43,21 +43,17 @@ try {
      */
     $kode = escape($data['kode_barang']);
     $nama = escape($data['nama_barang']);
-    $id_kategori = (int)$data['id_kategori'];
-    $satuan = escape($data['satuan']);
-    $harga_beli = $data['harga_beli'] !== '' ? (float)$data['harga_beli'] : 0;
-    $harga_jual = $data['harga_jual'] !== '' ? (float)$data['harga_jual'] : 0;
+    $id_tipe = (int)$data['id_tipe'];
     $stok = $data['stok'] !== '' ? (int)$data['stok'] : 0;
     $stok_minimum = $data['stok_minimum'] !== '' ? (int)$data['stok_minimum'] : 0;
     $stok_maksimum = $data['stok_maksimum'] !== '' ? (int)$data['stok_maksimum'] : 0;
-    $lokasi_rak = escape($data['lokasi_rak']);
     $deskripsi = escape($data['deskripsi']);
 
     /**
      * Membentuk query SQL untuk memasukkan (INSERT) data barang baru ke dalam tabel database.
      */
-    $sql = "INSERT INTO barang (kode_barang, nama_barang, id_kategori, satuan, harga_beli, harga_jual, stok, stok_minimum, stok_maksimum, lokasi_rak, deskripsi) VALUES (";
-    $sql .= "'$kode', '$nama', $id_kategori, '$satuan', $harga_beli, $harga_jual, $stok, $stok_minimum, $stok_maksimum, '$lokasi_rak', '$deskripsi')";
+    $sql = "INSERT INTO barang (kode_barang, nama_barang, id_tipe, stok, stok_minimum, stok_maksimum, deskripsi) VALUES (";
+    $sql .= "'$kode', '$nama', $id_tipe, $stok, $stok_minimum, $stok_maksimum, '$deskripsi')";
     query($sql);
 
     /**

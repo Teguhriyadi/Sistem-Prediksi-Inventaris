@@ -40,7 +40,7 @@ try {
 
     if ($stokSkr < $jumlah_keluar) {
         $_SESSION['_old'] = $_POST;
-        set_flash('error', 'Stok barang tidak mencukupi. Tersedia: ' . $stokSkr . ' unit ' . htmlspecialchars($namaBrg) . ', diminta: ' . $jumlah_keluar . ' unit.', 'danger');
+        set_flash('error', 'Stok barang tidak mencukupi. Tersedia: ' . $stokSkr . ' - ' . htmlspecialchars($namaBrg) . ', diminta: ' . $jumlah_keluar . '.', 'danger');
         redirect('/modules/transaksi-keluar/tambah');
     }
 

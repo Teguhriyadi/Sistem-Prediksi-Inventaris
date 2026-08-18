@@ -1,22 +1,22 @@
 <?php
 
 // ---- VALIDASI PARAMETER GET FILTER / PENCARIAN ----
-// id_kategori dari dropdown select, search dari input text cari kode/nama barang.
+// id_tipe dari dropdown select, search dari input text cari kode/nama barang.
 // Search di-trim biar spasi doang ga dianggap ada isinya.
-$id_kategori = isset($_GET['id_kategori']) ? $_GET['id_kategori'] : '';
+$id_tipe = isset($_GET['id_tipe']) ? $_GET['id_tipe'] : '';
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
 // ---- BUILD WHERE QUERY PAKAI PREPARED STATEMENT ----
 // pake mysqli_prepare + bind_param biar aman dari SQL injection,
 // ketik user nginput apapun di form gabisa inject query aneh.
-// Types: i = integer (id_kategori), s = string (like search).
+// Types: i = integer (id_tipe), s = string (like search).
 $where = [];
 $params = [];
 $types = '';
 
-if ($id_kategori !== '') {
-    $where[] = "b.id_kategori = ?";
-    $params[] = $id_kategori;
+if ($id_tipe !== '') {
+    $where[] = "b.id_tipe = ?";
+    $params[] = $id_tipe;
     $types .= 'i';
 }
 if ($search) {
@@ -32,9 +32,9 @@ $where_sql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 // Querynya sama filter tapi ga dikasih LIMIT, biar waktu cetak PDF
 // semua barang muncul lengkap, bukan cuma halaman pertama.
 // Prepared statement sama dipake biar querynya konsisten dan aman.
-$sql = "SELECT b.*, k.nama_kategori
+$sql = "SELECT b.*, k.nama_tipe
         FROM barang b
-        LEFT JOIN kategori_barang k ON k.id = b.id_kategori
+        LEFT JOIN tipe_barang k ON k.id = b.id_tipe
         {$where_sql}
         ORDER BY b.nama_barang";
 $stmt = mysqli_prepare($conn, $sql);
@@ -42,9 +42,9 @@ if ($params) mysqli_stmt_bind_param($stmt, $types, ...$params);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-// Query kategori_barang buat dropdown select filter,
-// hasilnya disimpan ke array $res_kat_print biar bisa dipake ulang di loop cari nama kategori filter.
-$sql_kat = "SELECT id, nama_kategori FROM kategori_barang ORDER BY nama_kategori";
+// Query tipe_barang buat dropdown select filter,
+// hasilnya disimpan ke array $res_kat_print biar bisa dipake ulang di loop cari nama tipe filter.
+$sql_kat = "SELECT id, nama_tipe FROM tipe_barang ORDER BY nama_tipe";
 $res_kat = mysqli_query($conn, $sql_kat);
 $res_kat_print = [];
 while ($k = mysqli_fetch_assoc($res_kat)) $res_kat_print[] = $k;
@@ -57,13 +57,13 @@ function status_stok($stok, $stok_min) {
     return ['Aman', 'badge-stok-aman'];
 }
 
-// ---- AMBIL NAMA KATEGORI BUAT KETERANGAN DI PRINT HEADER ----
-// kalo id_kategori keisi, cari namanya dari array list kategori,
+// ---- AMBIL NAMA TIPE BUAT KETERANGAN DI PRINT HEADER ----
+// kalo id_tipe keisi, cari namanya dari array list tipe,
 // buat ditampilin di print header laporan.
-$nama_kategori_filter = '';
-if ($id_kategori !== '') {
+$nama_tipe_filter = '';
+if ($id_tipe !== '') {
     foreach ($res_kat_print as $k) {
-        if ((string)$k['id'] === (string)$id_kategori) { $nama_kategori_filter = $k['nama_kategori']; break; }
+        if ((string)$k['id'] === (string)$id_tipe) { $nama_tipe_filter = $k['nama_tipe']; break; }
     }
 }
 
@@ -100,7 +100,7 @@ mysqli_data_seek($result, 0);
         <h3 class="font-weight-bold mb-1 text-dark">LAPORAN DATA BARANG</h3>
         <div class="small text-muted">
             Dicetak: <?= date('d-m-Y H:i:s') ?>
-            <?php if ($nama_kategori_filter): ?>· Kategori: <strong><?= htmlspecialchars($nama_kategori_filter) ?></strong><?php endif; ?>
+            <?php if ($nama_tipe_filter): ?>· Tipe: <strong><?= htmlspecialchars($nama_tipe_filter) ?></strong><?php endif; ?>
             <?php if ($search): ?>· Pencarian: <strong><?= htmlspecialchars($search) ?></strong><?php endif; ?>
         </div>
         <div class="small text-muted mt-1">
@@ -115,10 +115,10 @@ mysqli_data_seek($result, 0);
         <form method="GET" class="filter-form auto-submit mb-3 no-print d-print-none">
             <div class="row">
                 <div class="col-md-4 mb-2">
-                    <select name="id_kategori" class="form-control form-control-sm select2">
-                        <option value="">Semua Kategori</option>
+                    <select name="id_tipe" class="form-control form-control-sm select2">
+                        <option value="">Semua Tipe</option>
                         <?php foreach ($res_kat_print as $k): ?>
-                            <option value="<?= $k['id'] ?>" <?= (string)$id_kategori === (string)$k['id'] ? 'selected' : '' ?>><?= htmlspecialchars($k['nama_kategori']) ?></option>
+                            <option value="<?= $k['id'] ?>" <?= (string)$id_tipe === (string)$k['id'] ? 'selected' : '' ?>><?= htmlspecialchars($k['nama_tipe']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -138,14 +138,12 @@ mysqli_data_seek($result, 0);
                         <th>No</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
-                        <th>Kategori</th>
-                        <th>Satuan</th>
+                        <th>Tipe</th>
                         <th class="text-right">Stok</th>
                         <th class="text-right">Min Stok</th>
                         <th>Status</th>
                         <th class="text-right">Harga Beli</th>
                         <th class="text-right">Harga Jual</th>
-                        <th>Lokasi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -161,14 +159,12 @@ mysqli_data_seek($result, 0);
                             <td class="text-center"><?= $no++ ?></td>
                             <td><?= htmlspecialchars($row['kode_barang']) ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></td>
-                            <td><?= htmlspecialchars($row['nama_kategori'] ?: '-') ?></td>
-                            <td><?= htmlspecialchars($row['satuan']) ?></td>
+                            <td><?= htmlspecialchars($row['nama_tipe'] ?: '-') ?></td>
                             <td class="text-right font-weight-bold"><?= number_format($row['stok'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format($row['stok_minimum'], 0, ',', '.') ?></td>
                             <td class="text-center"><span class="badge <?= $cls ?>"><?= $label ?></span></td>
                             <td class="text-right">Rp <?= number_format($row['harga_beli'], 0, ',', '.') ?></td>
                             <td class="text-right">Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?></td>
-                            <td><?= htmlspecialchars($row['lokasi_rak'] ?: '-') ?></td>
                         </tr>
                     <?php endwhile; ?>
                     <?php if ($no === 1): ?>
@@ -177,10 +173,9 @@ mysqli_data_seek($result, 0);
                         <tr class="bg-light font-weight-bold">
                             <td colspan="5" class="text-right">TOTAL</td>
                             <td class="text-right text-primary"><?= number_format($tstok, 0, ',', '.') ?></td>
-                            <td colspan="2"></td>
+                            <td></td>
                             <td class="text-right">Rp<?= number_format($tnilaibeli, 0, ',', '.') ?></td>
                             <td class="text-right">Rp<?= number_format($tnilaijual, 0, ',', '.') ?></td>
-                            <td></td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
@@ -191,18 +186,18 @@ mysqli_data_seek($result, 0);
 
 <div class="card shadow mb-4 no-print d-print-none">
     <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-chart-pie mr-2"></i>Distribusi Stok per Kategori</h6>
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-chart-pie mr-2"></i>Distribusi Stok per Tipe</h6>
     </div>
     <div class="card-body">
         <?php
-        // --- GRAFIK DISTRIBUSI STOK PER KATEGORI BARANG ---
-        // join kategori_barang left join barang, group by kategori, sum stok
-        // urut by total stok desc, kalo sama urut nama kategori asc
-        // label kategori panjang-panjang, jadi X-label dirotate -18deg + padB besar
+        // --- GRAFIK DISTRIBUSI STOK PER TIPE BARANG ---
+        // join tipe_barang left join barang, group by tipe, sum stok
+        // urut by total stok desc, kalo sama urut nama tipe asc
+        // label tipe panjang-panjang, jadi X-label dirotate -18deg + padB besar
         // warna biru #4e73df
-        $sql_line = "SELECT k.id, k.nama_kategori, COALESCE(SUM(b.stok), 0) AS total_stok
-                    FROM kategori_barang k LEFT JOIN barang b ON b.id_kategori = k.id
-                    GROUP BY k.id, k.nama_kategori ORDER BY total_stok DESC, k.nama_kategori ASC";
+        $sql_line = "SELECT k.id, k.nama_tipe, COALESCE(SUM(b.stok), 0) AS total_stok
+                    FROM tipe_barang k LEFT JOIN barang b ON b.id_tipe = k.id
+                    GROUP BY k.id, k.nama_tipe ORDER BY total_stok DESC, k.nama_tipe ASC";
         $res_line = mysqli_query($conn, $sql_line);
         $lineData = [];
         $pieTotal = 0;
@@ -213,13 +208,13 @@ mysqli_data_seek($result, 0);
 
         if (empty($lineData) || $pieTotal == 0):
         ?>
-            <div class="text-center text-muted py-4 small">Belum ada data stok kategori.</div>
+            <div class="text-center text-muted py-4 small">Belum ada data tipe barang.</div>
         <?php else:
             // batas atas Y yang enak dilihat
             $niceMax = svg_nice_max(max(1, ...array_column($lineData, 'total_stok')));
             $steps = 5;
 
-            // dimensi + padding baru, padB 55 karena nama kategori panjang
+            // dimensi + padding baru, padB 55 karena nama tipe panjang
             $W = 800;
             $H = 260;
             $padL = 70;
@@ -235,7 +230,7 @@ mysqli_data_seek($result, 0);
                 $x = $padL + (($W - $padL - $padR) * ($i / max(1, $n - 1)));
                 $y = $padT + (($H - $padT - $padB) * (1 - ((int)$d['total_stok'] / $niceMax)));
                 $pts[] = [$x, $y, (int)$d['total_stok']];
-                $xLabels[] = ['x' => $x, 'label' => $d['nama_kategori']];
+                $xLabels[] = ['x' => $x, 'label' => $d['nama_tipe']];
             }
 
             // bikin smooth line + area gradient
@@ -275,7 +270,7 @@ mysqli_data_seek($result, 0);
                 </svg>
             </div>
             <div class="gb-summary-row mt-2 border-top pt-2 justify-content-center">
-                <span>Total Stok Semua Kategori: <strong class="text-primary"><?= number_format($pieTotal, 0, ',', '.') ?> unit</strong></span>
+                <span>Total Stok Semua Tipe: <strong class="text-primary"><?= number_format($pieTotal, 0, ',', '.') ?> unit</strong></span>
             </div>
         <?php endif; ?>
     </div>

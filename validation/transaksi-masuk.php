@@ -5,10 +5,8 @@ require_once __DIR__ . '/../config/helper.php';
 $rules = [
     'kode_transaksi' => [],
     'tanggal_masuk' => ['required', 'date'],
-    'id_supplier' => ['numeric'],
     'id_barang' => ['required', 'numeric'],
     'jumlah_masuk' => ['required', 'integer', 'gt:0'],
-    'harga_satuan' => ['numeric', 'min:0'],
     'no_surat_jalan' => [],
     'catatan' => []
 ];

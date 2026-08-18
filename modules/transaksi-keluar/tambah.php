@@ -2,7 +2,7 @@
 $today = date('Y-m-d');
 $kode_transaksi = function_exists('generate_kode') ? generate_kode('BK', 'transaksi_keluar', 'kode_transaksi') : 'BK-' . date('Ymd') . '-' . sprintf('%03d', mt_rand(1, 999));
 
-$sql_barang = "SELECT id, kode_barang, nama_barang, satuan, stok FROM barang ORDER BY nama_barang";
+$sql_barang = "SELECT id, kode_barang, nama_barang, stok FROM barang ORDER BY nama_barang";
 $res_barang = mysqli_query($conn, $sql_barang);
 ?>
 
@@ -39,7 +39,7 @@ $res_barang = mysqli_query($conn, $sql_barang);
                         <select name="id_barang" class="form-control form-control-sm select2" id="id_barang_keluar" required>
                             <option value="">-- Pilih Barang --</option>
                             <?php while ($brg = mysqli_fetch_assoc($res_barang)): ?>
-                                <option value="<?= $brg['id'] ?>" data-stok="<?= $brg['stok'] ?>" data-satuan="<?= htmlspecialchars($brg['satuan']) ?>">
+                                <option value="<?= $brg['id'] ?>" data-stok="<?= $brg['stok'] ?>">
                                     <?= htmlspecialchars($brg['kode_barang']) ?> - <?= htmlspecialchars($brg['nama_barang']) ?>
                                 </option>
                             <?php endwhile; ?>
@@ -50,16 +50,10 @@ $res_barang = mysqli_query($conn, $sql_barang);
             </div>
 
             <div class="row">
-                <div class="col-md-3">
+                <div class="col-md-6">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Jumlah Keluar <span class="text-danger">*</span></label>
                         <input type="number" name="jumlah_keluar" class="form-control form-control-sm" min="1" value="1" id="jumlah_keluar_input" required>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="form-group">
-                        <label class="text-sm font-weight-bold">Satuan</label>
-                        <input type="text" id="satuan_keluar" class="form-control form-control-sm" readonly>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -108,20 +102,16 @@ $res_barang = mysqli_query($conn, $sql_barang);
 (function(){
     var sel = document.getElementById('id_barang_keluar');
     var info = document.getElementById('info_stok_keluar');
-    var sat = document.getElementById('satuan_keluar');
     var jml = document.getElementById('jumlah_keluar_input');
     if (!sel) return;
     sel.addEventListener('change', function(){
         var opt = sel.options[sel.selectedIndex];
         if (opt && opt.value) {
             var stok = parseInt(opt.getAttribute('data-stok') || '0');
-            var satuan = opt.getAttribute('data-satuan') || '';
-            info.innerHTML = '<span class="text-' + (stok <= 0 ? 'danger' : (stok <= 5 ? 'warning' : 'success')) + ' font-weight-bold">Stok tersedia: ' + stok.toLocaleString('id-ID') + ' ' + satuan + '</span>';
-            sat.value = satuan;
+            info.innerHTML = '<span class="text-' + (stok <= 0 ? 'danger' : (stok <= 5 ? 'warning' : 'success')) + ' font-weight-bold">Stok tersedia: ' + stok.toLocaleString('id-ID') + '</span>';
             if (jml) jml.max = Math.max(1, stok);
         } else {
             info.textContent = 'Pilih barang untuk melihat stok tersedia.';
-            sat.value = '';
             if (jml) jml.removeAttribute('max');
         }
     });

@@ -104,21 +104,15 @@ $isSPL = ($role_user === 'SPL');
                 </a>
             </li>
 
+            <?php if ($isSPL): ?>
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Data Master</div>
 
-            <li class="nav-item <?= isActive('/modules/kategori-barang') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/kategori-barang/index">
+            <li class="nav-item <?= isActive('/modules/tipe-barang') ? 'active' : '' ?>">
+                <a class="nav-link" href="<?= BASE_URL ?>/modules/tipe-barang/index">
                     <i class="fas fa-fw fa-tags"></i>
-                    <span>Kategori Barang</span>
-                </a>
-            </li>
-
-            <li class="nav-item <?= isActive('/modules/supplier') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/supplier/index">
-                    <i class="fas fa-fw fa-truck"></i>
-                    <span>Supplier</span>
+                    <span>Tipe Barang</span>
                 </a>
             </li>
 
@@ -137,6 +131,13 @@ $isSPL = ($role_user === 'SPL');
                 <a class="nav-link" href="<?= BASE_URL ?>/modules/transaksi-masuk/index">
                     <i class="fas fa-fw fa-box-open"></i>
                     <span>Barang Masuk</span>
+                </a>
+            </li>
+
+            <li class="nav-item <?= isActive('/modules/validasi-permintaan') ? 'active' : '' ?>">
+                <a class="nav-link" href="<?= BASE_URL ?>/modules/validasi-permintaan/index">
+                    <i class="fas fa-fw fa-clipboard-check"></i>
+                    <span>Validasi Permintaan</span>
                 </a>
             </li>
 
@@ -173,7 +174,6 @@ $isSPL = ($role_user === 'SPL');
                 </div>
             </li>
 
-            <?php if ($isSPL): ?>
             <hr class="sidebar-divider">
             <div class="sidebar-heading">Pengaturan</div>
 
@@ -181,6 +181,17 @@ $isSPL = ($role_user === 'SPL');
                 <a class="nav-link" href="<?= BASE_URL ?>/modules/kelola-akun/index">
                     <i class="fas fa-fw fa-users-cog"></i>
                     <span>Kelola Akun</span>
+                </a>
+            </li>
+            <?php else: ?>
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Menu Teknisi</div>
+
+            <li class="nav-item <?= isActive('/modules/permintaan-barang') ? 'active' : '' ?>">
+                <a class="nav-link" href="<?= BASE_URL ?>/modules/permintaan-barang/index">
+                    <i class="fas fa-fw fa-hand-holding"></i>
+                    <span>Permintaan Barang</span>
                 </a>
             </li>
             <?php endif; ?>
@@ -253,11 +264,14 @@ $isSPL = ($role_user === 'SPL');
 
             </div>
 
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto py-3">
-                    <div class="copyright text-center text-muted small">
-                        <div><b>Sistem Manajemen Inventaris</b> — Service Point Cirebon</div>
-                        <div>© <?= date('Y') ?> PT Cybersmart Network Asia</div>
+            <footer class="sticky-footer bg-white border-top">
+                <div class="container my-auto py-2">
+                    <div class="text-center text-muted" style="font-size: 0.75rem; line-height: 1.4;">
+                        <span class="font-weight-semibold">Sistem Manajemen Inventaris</span>
+                        <span class="mx-1 text-gray-400">·</span>
+                        <span>Service Point Cirebon</span>
+                        <span class="mx-1 text-gray-400">·</span>
+                        <span>© <?= date('Y') ?> PT Cybersmart Network Asia</span>
                     </div>
                 </div>
             </footer>

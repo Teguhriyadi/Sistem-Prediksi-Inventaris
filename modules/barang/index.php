@@ -1,32 +1,32 @@
 <?php
 // ---- VALIDASI PARAMETER GET FILTER / PENCARIAN / PAGINATION ----
-// search = input text cari multi kolom, filter_kategori = dropdown, page = nomor halaman.
+// search = input text cari multi kolom, filter_tipe = dropdown, page = nomor halaman.
 // page pake max(1, ...) biar minimal 1, ga bisa minus atau nol.
 // perPage default 10 baris per halaman, offset dihitung dari (page-1)*perPage.
 $search = $_GET['search'] ?? '';
-$filter_kategori = $_GET['filter_kategori'] ?? '';
+$filter_tipe = $_GET['filter_tipe'] ?? '';
 $page = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 10;
 $offset = ($page - 1) * $perPage;
 
-// Query kategori_barang buat dropdown select filter, disimpan ke array
-// biar bisa dipake ulang nanti waktu nyari nama kategori berdasarkan id di filter info.
-$kategoriList = [];
-$resKat = mysqli_query($conn, "SELECT id, kode_kategori, nama_kategori FROM kategori_barang ORDER BY nama_kategori");
-while ($k = mysqli_fetch_assoc($resKat)) $kategoriList[] = $k;
+// Query tipe_barang buat dropdown select filter, disimpan ke array
+// biar bisa dipake ulang nanti waktu nyari nama tipe berdasarkan id di filter info.
+$tipeList = [];
+$resKat = mysqli_query($conn, "SELECT id, kode_tipe, nama_tipe FROM tipe_barang ORDER BY nama_tipe");
+while ($k = mysqli_fetch_assoc($resKat)) $tipeList[] = $k;
 
 // ---- BUILD WHERE CLAUSE + JOIN TABLE ----
-// Join kategori_barang biar bisa filter sekaligus tampilin nama_kategori.
+// Join tipe_barang biar bisa filter sekaligus tampilin nama_tipe.
 // Pake mysqli_real_escape_string biar search input aman dari SQL injection.
 $whereClauses = [];
-$join = "LEFT JOIN kategori_barang k ON k.id = b.id_kategori";
+$join = "LEFT JOIN tipe_barang k ON k.id = b.id_tipe";
 if ($search !== '') {
     $like = '%' . mysqli_real_escape_string($conn, $search) . '%';
-    $whereClauses[] = "(b.kode_barang LIKE '$like' OR b.nama_barang LIKE '$like' OR k.nama_kategori LIKE '$like' OR b.satuan LIKE '$like' OR b.lokasi_rak LIKE '$like')";
+    $whereClauses[] = "(b.kode_barang LIKE '$like' OR b.nama_barang LIKE '$like' OR k.nama_tipe LIKE '$like')";
 }
-if ($filter_kategori !== '') {
-    $fk = (int)$filter_kategori;
-    $whereClauses[] = "b.id_kategori = $fk";
+if ($filter_tipe !== '') {
+    $fk = (int)$filter_tipe;
+    $whereClauses[] = "b.id_tipe = $fk";
 }
 $where = '';
 if (!empty($whereClauses)) {
@@ -43,14 +43,14 @@ $totalPages = max(1, (int)ceil($total / $perPage));
 // Query buat tampilan layar, ada LIMIT $perPage OFFSET $offset biar
 // tiap halaman cuma nampilin 10 data, ga lemot kalo datanya ribuan.
 $data = [];
-$res = mysqli_query($conn, "SELECT b.*, k.nama_kategori FROM barang b $join $where ORDER BY b.id DESC LIMIT $perPage OFFSET $offset");
+$res = mysqli_query($conn, "SELECT b.*, k.nama_tipe FROM barang b $join $where ORDER BY b.id DESC LIMIT $perPage OFFSET $offset");
 while ($row = mysqli_fetch_assoc($res)) $data[] = $row;
 
 // ---- DATA PRINT (SEMUA DATA TANPA PAGINATION) ----
 // ini query SAMA filter nya tapi tanpa LIMIT biar kalo cetak PDF lengkap semuanya,
 // cuma buat mode PRINT doang, screen view tetap LIMIT 10 per halaman ga diganggu.
 $printData = [];
-$sql_print = "SELECT b.*, k.nama_kategori FROM barang b $join $where ORDER BY b.id DESC";
+$sql_print = "SELECT b.*, k.nama_tipe FROM barang b $join $where ORDER BY b.id DESC";
 $resPrint = mysqli_query($conn, $sql_print);
 while ($rowPrint = mysqli_fetch_assoc($resPrint)) $printData[] = $rowPrint;
 
@@ -80,19 +80,19 @@ $pageUrl = function ($p) use ($queryStr) {
 
 // ---- BANGUN KETERANGAN FILTER DI PRINT HEADER ----
 // Tanggal cetak + text keterangan apa aja filter yang aktif
-// (pencarian / kategori), buat ditampilin di print-header laporan.
+// (pencarian / tipe), buat ditampilin di print-header laporan.
 $tanggalCetak = date('d-m-Y H:i:s');
 $filterInfo = [];
 if ($search !== '') $filterInfo[] = 'Pencarian: ' . htmlspecialchars($search);
-if ($filter_kategori !== '') {
+if ($filter_tipe !== '') {
     $namaKatFilter = '-';
-    foreach ($kategoriList as $kk) {
-        if ($kk['id'] == $filter_kategori) {
-            $namaKatFilter = htmlspecialchars($kk['nama_kategori']);
+    foreach ($tipeList as $kk) {
+        if ($kk['id'] == $filter_tipe) {
+            $namaKatFilter = htmlspecialchars($kk['nama_tipe']);
             break;
         }
     }
-    $filterInfo[] = 'Kategori: ' . $namaKatFilter;
+    $filterInfo[] = 'Tipe: ' . $namaKatFilter;
 }
 $filterText = implode(' | ', $filterInfo);
 ?>
@@ -125,20 +125,20 @@ $filterText = implode(' | ', $filterInfo);
         <form method="GET" action="<?= BASE_URL ?>/modules/barang/index" class="mb-3 d-print-none">
             <div class="form-row">
                 <div class="form-group col-md-3 mb-0">
-                    <select name="filter_kategori" class="form-control form-control-sm select2">
-                        <option value="">Semua Kategori</option>
-                        <?php foreach ($kategoriList as $k): ?>
-                            <option value="<?= $k['id'] ?>" <?= $filter_kategori == $k['id'] ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($k['nama_kategori']) ?>
+                    <select name="filter_tipe" class="form-control form-control-sm select2">
+                        <option value="">Semua Tipe</option>
+                        <?php foreach ($tipeList as $k): ?>
+                            <option value="<?= $k['id'] ?>" <?= $filter_tipe == $k['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($k['nama_tipe']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="form-group col-md mb-0">
                     <div class="input-group">
-                        <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode, nama, satuan, lokasi..." value="<?= htmlspecialchars($search) ?>">
+                        <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode, nama, tipe..." value="<?= htmlspecialchars($search) ?>">
                         <div class="input-group-append">
-                            <?php if ($search !== '' || $filter_kategori !== ''): ?>
+                            <?php if ($search !== '' || $filter_tipe !== ''): ?>
                                 <a href="<?= BASE_URL ?>/modules/barang/index" class="btn btn-outline-secondary btn-sm">
                                     <i class="fas fa-times"></i>
                                 </a>
@@ -159,19 +159,17 @@ $filterText = implode(' | ', $filterInfo);
                         <th width="40">#</th>
                         <th>Kode</th>
                         <th>Nama Barang</th>
-                        <th>Kategori</th>
-                        <th>Satuan</th>
+                        <th>Tipe</th>
                         <th class="text-center">Stok</th>
                         <th class="text-center">Stok Min</th>
-                        <th class="text-right">Harga Beli</th>
-                        <th>Lokasi</th>
+                        <th class="text-center">Stok Max</th>
                         <th width="130">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($data)): ?>
                         <tr>
-                            <td colspan="10" class="text-center text-gray-500 py-4">Tidak ada data.</td>
+                            <td colspan="8" class="text-center text-gray-500 py-4">Tidak ada data.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($data as $b): ?>
@@ -184,14 +182,12 @@ $filterText = implode(' | ', $filterInfo);
                                 <td><?= $no++ ?></td>
                                 <td class="font-weight-bold"><?= htmlspecialchars($b['kode_barang']) ?></td>
                                 <td><?= htmlspecialchars($b['nama_barang']) ?></td>
-                                <td class="small"><?= htmlspecialchars($b['nama_kategori'] ?? '-') ?></td>
-                                <td class="small"><?= htmlspecialchars($b['satuan']) ?></td>
+                                <td class="small"><?= htmlspecialchars($b['nama_tipe'] ?? '-') ?></td>
                                 <td class="text-center">
                                     <span class="badge badge-<?= $stokBadge ?> badge-pill"><?= $b['stok'] ?></span>
                                 </td>
                                 <td class="text-center small"><?= $b['stok_minimum'] ?></td>
-                                <td class="text-right small">Rp<?= number_format($b['harga_beli'], 0, ',', '.') ?></td>
-                                <td class="small"><?= htmlspecialchars($b['lokasi_rak'] ?? '-') ?></td>
+                                <td class="text-center small"><?= $b['stok_maksimum'] ?? '0' ?></td>
                                 <td class="aksi">
                                     <a href="<?= BASE_URL ?>/modules/barang/edit?id=<?= $b['id'] ?>" class="btn btn-outline-warning btn-sm">
                                         <i class="fas fa-edit"></i>
@@ -214,18 +210,16 @@ $filterText = implode(' | ', $filterInfo);
                         <th width="40">#</th>
                         <th>Kode</th>
                         <th>Nama Barang</th>
-                        <th>Kategori</th>
-                        <th>Satuan</th>
+                        <th>Tipe</th>
                         <th class="text-center">Stok</th>
                         <th class="text-center">Stok Min</th>
-                        <th class="text-right">Harga Beli</th>
-                        <th>Lokasi</th>
+                        <th class="text-center">Stok Max</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($printData)): ?>
                         <tr>
-                            <td colspan="9" class="text-center text-gray-500 py-4">Tidak ada data.</td>
+                            <td colspan="7" class="text-center text-gray-500 py-4">Tidak ada data.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($printData as $b): ?>
@@ -233,18 +227,16 @@ $filterText = implode(' | ', $filterInfo);
                                 <td><?= $printNo++ ?></td>
                                 <td class="font-weight-bold"><?= htmlspecialchars($b['kode_barang']) ?></td>
                                 <td><?= htmlspecialchars($b['nama_barang']) ?></td>
-                                <td class="small"><?= htmlspecialchars($b['nama_kategori'] ?? '-') ?></td>
-                                <td class="small"><?= htmlspecialchars($b['satuan']) ?></td>
+                                <td class="small"><?= htmlspecialchars($b['nama_tipe'] ?? '-') ?></td>
                                 <td class="text-center"><?= $b['stok'] ?></td>
                                 <td class="text-center small"><?= $b['stok_minimum'] ?></td>
-                                <td class="text-right small">Rp<?= number_format($b['harga_beli'], 0, ',', '.') ?></td>
-                                <td class="small"><?= htmlspecialchars($b['lokasi_rak'] ?? '-') ?></td>
+                                <td class="text-center small"><?= $b['stok_maksimum'] ?? '0' ?></td>
                             </tr>
                         <?php endforeach; ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="5" class="text-right">Total</td>
+                            <td colspan="4" class="text-right">Total</td>
                             <td class="text-center"><?= $totalStok ?></td>
-                            <td colspan="3"></td>
+                            <td colspan="2"></td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

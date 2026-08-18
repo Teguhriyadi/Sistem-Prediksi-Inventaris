@@ -1,7 +1,7 @@
 <?php
 
 // ---- VALIDASI PARAMETER GET ----
-// search = input text cari di kolom kode/nama/deskripsi kategori.
+// search = input text cari di kolom kode/nama/deskripsi tipe.
 // page di-minimal 1 biar ga bisa minus, perPage 10 per halaman.
 $search = $_GET['search'] ?? '';
 $page = max(1, (int)($_GET['page'] ?? 1));
@@ -10,29 +10,29 @@ $offset = ($page - 1) * $perPage;
 
 // ---- BUILD WHERE QUERY PENCARIAN ----
 // Escape string pake mysqli_real_escape_string, search nyentuh 3 kolom:
-// kode_kategori, nama_kategori, deskripsi.
+// kode_tipe, nama_tipe, deskripsi.
 $where = '';
 $params = [];
 if ($search !== '') {
     $like = '%' . mysqli_real_escape_string($conn, $search) . '%';
-    $where = "WHERE kode_kategori LIKE '$like' OR nama_kategori LIKE '$like' OR deskripsi LIKE '$like'";
+    $where = "WHERE kode_tipe LIKE '$like' OR nama_tipe LIKE '$like' OR deskripsi LIKE '$like'";
 }
 
 // ---- HITUNG TOTAL ROW BUAT PAGINATION ----
 // COUNT(*) dulu biar tau total berapa data, terus hitung totalPages = ceil(total/perPage).
-$total = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM kategori_barang $where"))['total'];
+$total = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM tipe_barang $where"))['total'];
 $totalPages = max(1, (int)ceil($total / $perPage));
 
 // ---- DATA SCREEN (DENGAN LIMIT HALAMAN) ----
 // Query screen view ada LIMIT + OFFSET, 10 data per halaman biar loading ringan.
 $data = [];
-$res = mysqli_query($conn, "SELECT * FROM kategori_barang $where ORDER BY id DESC LIMIT $perPage OFFSET $offset");
+$res = mysqli_query($conn, "SELECT * FROM tipe_barang $where ORDER BY id DESC LIMIT $perPage OFFSET $offset");
 while ($row = mysqli_fetch_assoc($res)) $data[] = $row;
 
 // ---- DATA PRINT (SEMUA DATA TANPA LIMIT) ----
-// Sama query tapi tanpa LIMIT, kalo user cetak PDF semua kategori keluar lengkap.
+// Sama query tapi tanpa LIMIT, kalo user cetak PDF semua tipe keluar lengkap.
 $printData = [];
-$sql_print = "SELECT * FROM kategori_barang $where ORDER BY id DESC";
+$sql_print = "SELECT * FROM tipe_barang $where ORDER BY id DESC";
 $resPrint = mysqli_query($conn, $sql_print);
 while ($rowPrint = mysqli_fetch_assoc($resPrint)) $printData[] = $rowPrint;
 
@@ -47,7 +47,7 @@ unset($queryParams['page']);
 $queryStr = http_build_query($queryParams);
 $pageUrl = function ($p) use ($queryStr) {
     $q = $queryStr ? '?' . $queryStr . '&page=' . $p : '?page=' . $p;
-    return BASE_URL . '/modules/kategori-barang/index' . $q;
+    return BASE_URL . '/modules/tipe-barang/index' . $q;
 };
 
 // ---- KETERANGAN DI PRINT HEADER ----
@@ -64,15 +64,15 @@ $filterText = implode(' | ', $filterInfo);
 
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-sm-flex align-items-center justify-content-between">
-        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-tags mr-2"></i>Data Kategori Barang</h6>
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-tags mr-2"></i>Data Tipe Barang</h6>
         <div>
-            <a href="<?= BASE_URL ?>/modules/kategori-barang/tambah" class="btn btn-primary btn-sm no-print d-print-none">
+            <a href="<?= BASE_URL ?>/modules/tipe-barang/tambah" class="btn btn-primary btn-sm no-print d-print-none">
                 <i class="fas fa-plus mr-1"></i>Tambah
             </a>
         </div>
     </div>
     <div class="print-header d-none d-print-block mb-3 pb-2 border-bottom">
-        <h3 class="font-weight-bold text-uppercase mb-1">DAFTAR KATEGORI BARANG</h3>
+        <h3 class="font-weight-bold text-uppercase mb-1">DAFTAR TIPE BARANG</h3>
         <small class="text-muted">
             Dicetak tanggal: <?= $tanggalCetak ?>
             <?php if ($filterText !== ''): ?>
@@ -82,12 +82,12 @@ $filterText = implode(' | ', $filterInfo);
         </small>
     </div>
     <div class="card-body">
-        <form method="GET" action="<?= BASE_URL ?>/modules/kategori-barang/index" class="mb-3 d-print-none">
+        <form method="GET" action="<?= BASE_URL ?>/modules/tipe-barang/index" class="mb-3 d-print-none">
             <div class="input-group">
                 <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode, nama, deskripsi..." value="<?= htmlspecialchars($search) ?>">
                 <div class="input-group-append">
                     <?php if ($search !== ''): ?>
-                        <a href="<?= BASE_URL ?>/modules/kategori-barang/index" class="btn btn-outline-secondary btn-sm">
+                        <a href="<?= BASE_URL ?>/modules/tipe-barang/index" class="btn btn-outline-secondary btn-sm">
                             <i class="fas fa-times"></i>
                         </a>
                     <?php endif; ?>
@@ -104,7 +104,7 @@ $filterText = implode(' | ', $filterInfo);
                     <tr>
                         <th width="50">#</th>
                         <th>Kode</th>
-                        <th>Nama Kategori</th>
+                        <th>Nama Tipe</th>
                         <th>Deskripsi</th>
                         <th width="140">Aksi</th>
                     </tr>
@@ -118,14 +118,14 @@ $filterText = implode(' | ', $filterInfo);
                         <?php foreach ($data as $kat): ?>
                             <tr>
                                 <td><?= $no++ ?></td>
-                                <td class="font-weight-bold"><?= htmlspecialchars($kat['kode_kategori']) ?></td>
-                                <td><?= htmlspecialchars($kat['nama_kategori']) ?></td>
+                                <td class="font-weight-bold"><?= htmlspecialchars($kat['kode_tipe']) ?></td>
+                                <td><?= htmlspecialchars($kat['nama_tipe']) ?></td>
                                 <td class="text-gray-600 small"><?= htmlspecialchars($kat['deskripsi'] ?? '-') ?></td>
                                 <td class="aksi">
-                                    <a href="<?= BASE_URL ?>/modules/kategori-barang/edit?id=<?= $kat['id'] ?>" class="btn btn-outline-warning btn-sm">
+                                    <a href="<?= BASE_URL ?>/modules/tipe-barang/edit?id=<?= $kat['id'] ?>" class="btn btn-outline-warning btn-sm">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <a href="#" class="btn btn-outline-danger btn-sm ml-1" data-delete="<?= BASE_URL ?>/process/kategori-barang/hapus?id=<?= $kat['id'] ?>">
+                                    <a href="#" class="btn btn-outline-danger btn-sm ml-1" data-delete="<?= BASE_URL ?>/process/tipe-barang/hapus?id=<?= $kat['id'] ?>">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                 </td>
@@ -142,7 +142,7 @@ $filterText = implode(' | ', $filterInfo);
                     <tr>
                         <th width="50">#</th>
                         <th>Kode</th>
-                        <th>Nama Kategori</th>
+                        <th>Nama Tipe</th>
                         <th>Deskripsi</th>
                     </tr>
                 </thead>
@@ -155,8 +155,8 @@ $filterText = implode(' | ', $filterInfo);
                         <?php foreach ($printData as $kat): ?>
                             <tr>
                                 <td><?= $printNo++ ?></td>
-                                <td class="font-weight-bold"><?= htmlspecialchars($kat['kode_kategori']) ?></td>
-                                <td><?= htmlspecialchars($kat['nama_kategori']) ?></td>
+                                <td class="font-weight-bold"><?= htmlspecialchars($kat['kode_tipe']) ?></td>
+                                <td><?= htmlspecialchars($kat['nama_tipe']) ?></td>
                                 <td class="text-gray-600 small"><?= htmlspecialchars($kat['deskripsi'] ?? '-') ?></td>
                             </tr>
                         <?php endforeach; ?>

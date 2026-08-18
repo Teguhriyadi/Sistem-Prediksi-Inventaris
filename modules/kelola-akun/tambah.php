@@ -11,8 +11,8 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
     <div class="col-lg-8">
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-plus-circle mr-2"></i>Tambah Kategori Barang</h6>
-                <a href="<?= BASE_URL ?>/modules/kategori-barang/index" class="btn btn-outline-secondary btn-sm">
+                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-plus-circle mr-2"></i>Tambah Akun User</h6>
+                <a href="<?= BASE_URL ?>/modules/kelola-akun/index" class="btn btn-outline-secondary btn-sm">
                     <i class="fas fa-arrow-left mr-1"></i>Kembali
                 </a>
             </div>

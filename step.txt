@@ -31,8 +31,8 @@ PT Cybersmart Network Asia - Service Point Cirebon
 3.1 Menambah Data Barang
    1. User masuk ke menu Data Barang > Tambah Barang.
    2. Sistem menampilkan form isian data barang.
-   3. User mengisi: kode_barang, nama_barang, kategori, satuan, harga_beli,
-      harga_jual, stok_awal, stok_minimum, stok_maksimum, lokasi_rak,
+   3. User mengisi: kode_barang, nama_barang, tipe, harga_beli,
+      harga_jual, stok_awal, stok_minimum, stok_maksimum,
       deskripsi, dan upload gambar (jika ada).
    4. User klik tombol Simpan.
    5. Sistem memvalidasi input (kode unik, angka tidak minus, wajib diisi).
@@ -62,9 +62,9 @@ PT Cybersmart Network Asia - Service Point Cirebon
 
 3.4 Melihat Daftar & Detail Barang
    1. User buka menu Data Barang.
-   2. Sistem menampilkan tabel daftar barang: kode, nama, kategori,
-      stok, satuan, aksi.
-   3. User bisa filter berdasarkan kategori, search nama/kode barang,
+   2. Sistem menampilkan tabel daftar barang: kode, nama, tipe,
+      stok, aksi.
+   3. User bisa filter berdasarkan tipe, search nama/kode barang,
       sorting kolom, pagination.
    4. Klik nama barang untuk melihat detail lengkap + riwayat transaksi
       barang tersebut.
@@ -73,11 +73,11 @@ PT Cybersmart Network Asia - Service Point Cirebon
 4.1 Mencatat Barang Masuk
    1. User buka menu Transaksi > Barang Masuk > Tambah.
    2. Sistem membuat kode_transaksi otomatis (contoh: BM-YYYYMMDD-001).
-   3. User isi: tanggal_masuk, pilih supplier, pilih barang,
+   3. User isi: tanggal_masuk, pilih barang,
       jumlah_masuk, harga_satuan, no_surat_jalan, catatan.
    4. Klik Simpan.
    5. Sistem hitung total_harga = jumlah_masuk * harga_satuan.
-   6. Validasi input (jumlah > 0, barang dan supplier terdaftar).
+   6. Validasi input (jumlah > 0, barang).
    7. Simpan ke transaksi_masuk.
    8. TRIGGER berjalan otomatis:
       - stok barang bertambah sesuai jumlah_masuk.
@@ -86,14 +86,95 @@ PT Cybersmart Network Asia - Service Point Cirebon
 
 4.2 Melihat & Mencetak Daftar Barang Masuk
    1. Buka menu Barang Masuk.
-   2. Tampil tabel daftar filterable by tanggal range, supplier, barang.
+   2. Tampil tabel daftar filterable by tanggal range, barang.
    3. User bisa cetak surat jalan / ekspor ke Excel/PDF.
 
---- MODUL 5 : TRANSAKSI BARANG KELUAR ---
-5.1 Mencatat Barang Keluar
-   1. User buka menu Transaksi > Barang Keluar > Tambah.
+--- MODUL 5 : PERMINTAAN BARANG (TEKNISI) ---
+5.1 Pengajuan Permintaan Barang (Oleh Teknisi)
+   1. Teknisi buka menu Permintaan Barang > Buat Permintaan.
+   2. Sistem buat kode_permintaan otomatis (contoh: PRF-YYYYMMDD-001).
+   3. Teknisi isi: tanggal_permintaan, pilih barang (dilihat stok real-time),
+      jumlah_permintaan, tujuan/keperluan, keterangan tambahan.
+   4. Sistem validasi input:
+      - barang terdaftar.
+      - jumlah_permintaan > 0.
+   5. Klik Ajukan Permintaan → data tersimpan di tabel permintaan_barang
+      dengan status = "Pending".
+   6. Tuliskan log_aktivitas, notifikasi sukses muncul.
+   7. Teknisi menunggu validasi dari SPL.
+
+5.2 Melihat Daftar & Status Permintaan (Oleh Teknisi)
+   1. Teknisi buka menu Permintaan Barang > Daftar Permintaan Saya.
+   2. Tampil tabel daftar permintaan miliknya sendiri:
+      - kode_permintaan, tanggal, nama barang, jumlah, tujuan, status.
+   3. Bisa filter by tanggal, status (Pending/Disetujui/Ditolak),
+      search by kode/barang/tujuan.
+   4. Teknisi klik detail permintaan untuk melihat:
+      - Hasil validasi (jika sudah ada).
+      - Catatan penolakan / catatan tambahan dari SPL.
+      - Jika disetujui → link ke transaksi keluar otomatis.
+
+--- MODUL 6 : VALIDASI PERMINTAAN BARANG (OLEH SPL) ---
+6.1 Melihat Daftar Permintaan (Dashboard SPL)
+   1. SPL buka menu Validasi Permintaan.
+   2. Sistem menampilkan widget jumlah permintaan Pending.
+   3. Tabel daftar permintaan (default filter status = Pending):
+      - kode, tanggal, nama pemohon (teknisi), nama barang,
+        jumlah diminta, stok saat ini, status.
+   4. SPL bisa filter by tanggal, status (Pending/Disetujui/Ditolak),
+      search by kode/barang/pemohon/tujuan.
+   5. Kolom "Stok" di-highlight:
+      - Merah jika stok = 0.
+      - Kuning jika stok < jumlah diminta (kurang).
+      - Hijau jika stok ≥ jumlah diminta (cukup).
+
+6.2 Memvalidasi Permintaan (Setujui / Tolak)
+   1. SPL klik tombol detail/validasi pada permintaan Pending.
+   2. Halaman detail menampilkan data lengkap permintaan + stok saat ini.
+   3. Jika stok tidak mencukupi:
+      - Munculkan peringatan "Stok tidak mencukupi".
+      - SPL disarankan Tolak atau lakukan barang masuk terlebih dahulu.
+   4. SPL mengisi Catatan Validasi (opsional):
+      - Alasan ditolak / keterangan tambahan.
+   5. OPSI A : SETUJUI PERMINTAAN
+      a. SPL klik "Setujui & Keluarkan Stok".
+      b. Sistem mulai blok TRANSAKSI ATOMIK (mysqli_begin_transaction):
+         - Validasi ulang stok barang via SELECT ... FOR UPDATE.
+         - Jika stok mencukupi:
+             i. INSERT ke transaksi_keluar (kode auto BK-XXXX,
+                no_permintaan = kode_permintaan, penerima = nama teknisi,
+                catatan gabungan).
+             ii. UPDATE barang SET stok = stok - jumlah_permintaan.
+             iii. UPDATE / INSERT riwayat_stok periode bulan bersangkutan
+                  (jumlah_keluar bertambah, stok_awal & stok_akhir
+                  disesuaikan).
+             iv. UPDATE permintaan_barang SET status='Disetujui',
+                 id_user_validasi=id_spl, tanggal_validasi=NOW(),
+                 catatan_validasi=..., id_transaksi_keluar=id_transaksi.
+         - Jika stok tidak mencukupi → ROLLBACK, tampilkan error.
+      c. COMMIT jika semua langkah sukses → tulis log_aktivitas x2
+         (validasi-setujui permintaan + tambah transaksi keluar).
+      d. Notifikasi sukses, status permintaan jadi "Disetujui" dan
+         teknisi dapat melihatnya.
+   6. OPSI B : TOLAK PERMINTAAN
+      a. SPL klik "Tolak Permintaan".
+      b. UPDATE permintaan_barang SET status='Ditolak',
+         id_user_validasi=id_spl, tanggal_validasi=NOW(),
+         catatan_validasi=catatan (jika kosong → diisi default).
+      c. Stok TIDAK berubah. Tidak ada transaksi keluar terbentuk.
+      d. Tulis log_aktivitas "Validasi-Tolak".
+      e. Teknisi melihat status "Ditolak" + catatan penolakan.
+
+6.3 Catatan Setelah Validasi
+   - Permintaan yang sudah disetujui/ditolak TIDAK dapat diubah kembali.
+   - Jika SPL perlu melakukan koreksi → gunakan menu Transaksi Keluar
+     (khusus SPL) untuk entry manual jika darurat.
+
+--- MODUL 7 : TRANSAKSI BARANG KELUAR LANGSUNG (KHUSUS SPL) ---
+7.1 Mencatat Barang Keluar (Langsung, tanpa permintaan teknisi)
+   1. SPL buka menu Transaksi > Barang Keluar > Tambah.
    2. Sistem buat kode_transaksi otomatis (BK-YYYYMMDD-001).
-   3. User isi: tanggal_keluar, pilih barang, jumlah_keluar,
+   3. SPL isi: tanggal_keluar, pilih barang, jumlah_keluar,
       tujuan (service mana/lokasi mana), penerima, no_permintaan,
       catatan.
    4. Klik Simpan.
@@ -101,18 +182,19 @@ PT Cybersmart Network Asia - Service Point Cirebon
       - jumlah_keluar > 0.
       - jumlah_keluar <= stok saat ini (jika melebihi tampilkan
         peringatan "Stok tidak mencukupi").
-   6. Simpan ke transaksi_keluar.
-   7. TRIGGER berjalan otomatis:
-      - stok barang berkurang sesuai jumlah_keluar.
-      - riwayat_stok periode bulan tersebut update jumlah_keluar.
-   8. Tuliskan log_aktivitas, notifikasi sukses.
+   6. Sistem mulai TRANSAKSI ATOMIK (mysqli_begin_transaction):
+      - Simpan ke transaksi_keluar.
+      - UPDATE barang SET stok = stok - jumlah_keluar.
+      - UPDATE / INSERT riwayat_stok periode bulan tersebut.
+   7. COMMIT jika sukses → tuliskan log_aktivitas, notifikasi sukses.
+   8. Jika ROLLBACK → error dan data tidak tersimpan sebagian.
 
-5.2 Jika Stok Menipis / Habis
+7.2 Jika Stok Menipis / Habis
    - Setelah transaksi simpan, sistem cek:
-     IF stok <= stok_minimum → tampilkan badge "Stok Menipis" dan
-     kirim notifikasi visual di dashboard untuk SPL.
+     IF stok <= stok_minimum → badge "Stok Menipis" dan
+     notifikasi visual di dashboard untuk SPL.
 
---- MODUL 6 : MONITORING STOK REAL TIME ---
+--- MODUL 8 : MONITORING STOK REAL TIME ---
 1. Setiap user buka dashboard atau menu Data Barang.
 2. Sistem mengambil kolom stok dari tabel barang secara LIVE.
 3. Untuk tiap barang ditampilkan status badge:
@@ -122,15 +204,15 @@ PT Cybersmart Network Asia - Service Point Cirebon
 4. SPL dapat filter hanya barang "Menipis / Habis" untuk tindak
    lanjut pengadaan.
 
---- MODUL 7 : PREDIKSI KEBUTUHAN STOK (SIMPLE MOVING AVERAGE) ---
-7.1 Prinsip Perhitungan SMA
+--- MODUL 9 : PREDIKSI KEBUTUHAN STOK (SIMPLE MOVING AVERAGE) ---
+9.1 Prinsip Perhitungan SMA
    - Data historis diambil dari tabel riwayat_stok (jumlah_keluar
      per periode bulan) selama n periode terakhir.
    - Rumus:
        SMA = (Jumlah Keluar t-1 + t-2 + ... + t-n) / n
    - n = window_size (default 3, bisa dipilih user: 3 / 4 / 6 bulan).
 
-7.2 Menjalankan Prediksi
+9.2 Menjalankan Prediksi
    1. User (SPL) buka menu Prediksi Stok.
    2. Pilih barang yang ingin diprediksi (atau "Semua Barang").
    3. Tentukan window_size SMA (3/4/6 bulan).
@@ -149,52 +231,52 @@ PT Cybersmart Network Asia - Service Point Cirebon
    12. Berikan rekomendasi teks: "Untuk periode X, disarankan
        mengadakan minimal Y unit".
 
-7.3 Riwayat Hasil Prediksi
+9.3 Riwayat Hasil Prediksi
    - Dapat diakses via menu yang sama, filter by barang & window_size,
      sehingga SPL bisa track akurasi model prediksi dari waktu ke waktu.
 
---- MODUL 8 : LAPORAN ---
-8.1 Laporan Data Barang
-   1. Buka menu Laporan > Data Barang.
-   2. Sistem generate daftar lengkap barang (stok, kategori, status
-      stok, lokasi rak) sesuai v_laporan_stok.
-   3. Bisa filter by kategori, status stok.
-   4. Tombol Cetak PDF / Ekspor Excel.
+--- MODUL 10 : LAPORAN ---
+10.1 Laporan Data Barang
+    1. Buka menu Laporan > Data Barang.
+    2. Sistem generate daftar lengkap barang (stok, tipe, status
+       stok) sesuai v_laporan_stok.
+    3. Bisa filter by tipe, status stok.
+    4. Tombol Cetak PDF.
 
-8.2 Laporan Stok Barang
-   1. Buka menu Laporan > Stok Barang.
-   2. Pilih periode (bulan/tahun).
-   3. Sistem mengambil dari v_rekap_bulanan: stok_awal, masuk, keluar,
-      stok_akhir per barang.
-   4. Total baris akhir untuk total nilai inventaris (stok_akhir * harga_beli).
-   5. Cetak / ekspor.
+10.2 Laporan Stok Barang
+    1. Buka menu Laporan > Stok Barang.
+    2. Pilih periode (bulan/tahun).
+    3. Sistem mengambil dari v_rekap_bulanan: stok_awal, masuk, keluar,
+       stok_akhir per barang.
+    4. Total baris akhir untuk total nilai inventaris (stok_akhir * harga_beli).
+    5. Cetak PDF.
 
-8.3 Laporan Transaksi Masuk
-   1. Pilih rentang tanggal dan supplier.
-   2. Tampil daftar transaksi masuk + total nilai pembelian.
-   3. Cetak / ekspor.
+10.3 Laporan Transaksi Masuk
+    1. Pilih rentang tanggal.
+    2. Tampil daftar transaksi masuk + total nilai pembelian.
+    3. Cetak PDF.
 
-8.4 Laporan Transaksi Keluar
-   1. Pilih rentang tanggal dan tujuan.
-   2. Tampil daftar transaksi keluar.
-   3. Cetak / ekspor.
+10.4 Laporan Transaksi Keluar
+    1. Pilih rentang tanggal dan tujuan.
+    2. Tampil daftar transaksi keluar.
+    3. Cetak PDF.
 
-8.5 Laporan Prediksi & Evaluasi
-   1. Pilih barang, window_size, dan rentang periode.
-   2. Tampil hasil prediksi vs aktual, rata-rata error, MAE
-      (Mean Absolute Error).
-   3. SPL gunakan ini sebagai bahan evaluasi & keputusan pengadaan.
+10.5 Laporan Prediksi & Evaluasi
+    1. Pilih barang, window_size, dan rentang periode.
+    2. Tampil hasil prediksi vs aktual, rata-rata error, MAE
+       (Mean Absolute Error).
+    3. SPL gunakan ini sebagai bahan evaluasi & keputusan pengadaan.
 
---- MODUL 9 : KELOLA AKUN (USER) ---
-9.1 Hanya role SPL yang bisa akses.
-   1. SPL buka menu Kelola Akun.
-   2. Daftar user tampil (SPL & Teknisi).
-   3. Bisa Tambah Akun (form isian lengkap + pilih role).
-   4. Bisa Edit Akun (ubah nama, telepon, foto, status aktif/nonaktif).
-   5. Bisa Reset Password akun lain jika user lupa.
-   6. Bisa Hapus akun (kecuali akun sendiri yang sedang login).
+--- MODUL 11 : KELOLA AKUN (USER) ---
+11.1 Hanya role SPL yang bisa akses.
+    1. SPL buka menu Kelola Akun.
+    2. Daftar user tampil (SPL & Teknisi).
+    3. Bisa Tambah Akun (form isian lengkap + pilih role).
+    4. Bisa Edit Akun (ubah nama, telepon, foto, status aktif/nonaktif).
+    5. Bisa Reset Password akun lain jika user lupa.
+    6. Bisa Hapus akun (kecuali akun sendiri yang sedang login).
 
---- MODUL 10 : LOGOUT ---
+--- MODUL 12 : LOGOUT ---
 1. User klik menu Logout / profil > keluar.
 2. Sistem hapus session user.
 3. Catat waktu logout ke log_aktivitas.
@@ -202,10 +284,21 @@ PT Cybersmart Network Asia - Service Point Cirebon
 
 --- CATATAN UMUM PERAN USER ---
 - SPL (Supervisor / Penanggung Jawab Logistik):
-  Akses SEMUA modul, termasuk Kelola Akun, Prediksi, Laporan penuh,
-  Monitoring keseluruhan stok & evaluasi.
+  Akses SEMUA modul: Dashboard, Data Master (Tipe,
+  Barang), Transaksi Masuk, Validasi Permintaan, Barang Keluar
+  (entry langsung khusus SPL), Prediksi Stok, Semua Laporan PDF,
+  Kelola Akun, Maintenance/Rebuild Stok.
+  Hak validasi permintaan barang dari Teknisi (Setujui / Tolak).
+  Memantau seluruh alur inventaris, evaluasi prediksi, mengambil
+  keputusan pengadaan.
 - Teknisi:
-  Akses: Dashboard, Data Barang (read + tambah/edit sesuai
-  kebutuhan), Transaksi Masuk, Transaksi Keluar, Laporan terbatas
-  (cetak nota/surat jalan per transaksi yang dibuat). TIDAK bisa
-  akses Kelola Akun & Prediksi Stok detail evaluasi (hanya lihat).
+  Akses: Dashboard, Data Master (Tipe, Barang → read
+  only lihat daftar, TIDAK bisa tambah/edit/hapus barang),
+  Transaksi Masuk (bisa bantu catat barang masuk), Permintaan Barang
+  (BUAT permintaan, lihat daftar & status permintaan milik sendiri),
+  Laporan terbatas (cetak nota surat jalan per transaksi terkait
+  permintaan yang diajukan).
+  TIDAK bisa akses: Barang Keluar (langsung), Validasi Permintaan,
+  Prediksi Stok detail evaluasi, Kelola Akun, Maintenance/Rebuild.
+  Alur stok keluar HANYA bisa melalui permintaan yang divalidasi
+  terlebih dahulu oleh SPL.

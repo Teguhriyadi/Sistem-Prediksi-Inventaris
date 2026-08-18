@@ -3,15 +3,12 @@
 require_once __DIR__ . '/../config/helper.php';
 
 $rules = [
-    'kode_supplier' => ['required', 'unique:supplier,kode_supplier', 'max:20'],
-    'nama_supplier' => ['required', 'max:150'],
-    'alamat' => [],
-    'no_telepon' => ['max:20'],
-    'email' => ['valid_email'],
-    'nama_kontak' => ['max:100']
+    'kode_tipe' => ['required', 'unique:tipe_barang,kode_tipe', 'max:20'],
+    'nama_tipe' => ['required', 'max:100'],
+    'deskripsi' => []
 ];
 
-function validate_supplier($data, $ignoreId = null) {
+function validate_tipe_barang($data, $ignoreId = null) {
     global $rules;
 
     $errors = [];
@@ -31,13 +28,6 @@ function validate_supplier($data, $ignoreId = null) {
                 $max = (int)substr($rule, 4);
                 if (strlen($value) > $max) {
                     $errors[$field] = ucfirst(str_replace('_', ' ', $field)) . ' maksimal ' . $max . ' karakter';
-                    break;
-                }
-            }
-
-            if ($rule === 'valid_email' && $value !== '') {
-                if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
-                    $errors[$field] = 'Format email tidak valid';
                     break;
                 }
             }
