@@ -87,7 +87,6 @@ PT Cybersmart Network Asia - Service Point Cirebon
 4.2 Melihat & Mencetak Daftar Barang Masuk
    1. Buka menu Barang Masuk.
    2. Tampil tabel daftar filterable by tanggal range, barang.
-   3. User bisa cetak surat jalan / ekspor ke Excel/PDF.
 
 --- MODUL 5 : PERMINTAAN BARANG (TEKNISI) ---
 5.1 Pengajuan Permintaan Barang (Oleh Teknisi)
@@ -241,7 +240,6 @@ PT Cybersmart Network Asia - Service Point Cirebon
     2. Sistem generate daftar lengkap barang (stok, tipe, status
        stok) sesuai v_laporan_stok.
     3. Bisa filter by tipe, status stok.
-    4. Tombol Cetak PDF.
 
 10.2 Laporan Stok Barang
     1. Buka menu Laporan > Stok Barang.
@@ -249,17 +247,14 @@ PT Cybersmart Network Asia - Service Point Cirebon
     3. Sistem mengambil dari v_rekap_bulanan: stok_awal, masuk, keluar,
        stok_akhir per barang.
     4. Total baris akhir untuk total nilai inventaris (stok_akhir * harga_beli).
-    5. Cetak PDF.
 
 10.3 Laporan Transaksi Masuk
     1. Pilih rentang tanggal.
     2. Tampil daftar transaksi masuk + total nilai pembelian.
-    3. Cetak PDF.
 
 10.4 Laporan Transaksi Keluar
     1. Pilih rentang tanggal dan tujuan.
     2. Tampil daftar transaksi keluar.
-    3. Cetak PDF.
 
 10.5 Laporan Prediksi & Evaluasi
     1. Pilih barang, window_size, dan rentang periode.
@@ -286,7 +281,7 @@ PT Cybersmart Network Asia - Service Point Cirebon
 - SPL (Supervisor / Penanggung Jawab Logistik):
   Akses SEMUA modul: Dashboard, Data Master (Tipe,
   Barang), Transaksi Masuk, Validasi Permintaan, Barang Keluar
-  (entry langsung khusus SPL), Prediksi Stok, Semua Laporan PDF,
+  (entry langsung khusus SPL), Prediksi Stok,
   Kelola Akun, Maintenance/Rebuild Stok.
   Hak validasi permintaan barang dari Teknisi (Setujui / Tolak).
   Memantau seluruh alur inventaris, evaluasi prediksi, mengambil
