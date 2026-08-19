@@ -80,7 +80,7 @@ Sistem Informasi Manajemen Inventaris (Inventory Management System) berbasis Web
 1. Pastikan server lokal seperti **XAMPP** (PHP 8.x dan MySQL) sudah terpasang.
 2. Buat database baru di MySQL (misal: `db_inventaris`).
 3. Import file struktur database SQL yang disediakan ke dalam database tersebut.
-4. Sesuaikan konfigurasi koneksi database pada file koneksi proyek Anda (misal: `config.php` atau `koneksi.php`).
+4. Sesuaikan konfigurasi koneksi database pada file koneksi proyek (misal: `config.php/database.php`).
 5. Jalankan project melalui browser:
    ```text
    http://localhost/nama-folder-project/
