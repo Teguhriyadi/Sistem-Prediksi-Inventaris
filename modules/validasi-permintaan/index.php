@@ -58,7 +58,7 @@ $jml_pending = (int)($cres['jml'] ?? 0);
 $total_pages = ceil($total_data / $per_page);
 $offset = ($page - 1) * $per_page;
 
-$sql = "SELECT pb.*, b.nama_barang, b.stok,
+$sql = "SELECT pb.*, b.nama_barang, b.stok, b.foto_barang,
                u.nama_lengkap AS nama_pemohon
         FROM permintaan_barang pb
         LEFT JOIN barang b ON b.id = pb.id_barang
@@ -121,15 +121,15 @@ function status_badge_vp($s) {
             <div class="row">
                 <div class="col-md-2 mb-2">
                     <label class="small font-weight-bold text-sm">Tanggal Awal</label>
-                    <input type="date" name="tgl_start" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_start) ?>">
+                    <input type="date" name="tgl_start" class="form-control" value="<?= htmlspecialchars($tgl_start) ?>">
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="small font-weight-bold text-sm">Tanggal Akhir</label>
-                    <input type="date" name="tgl_end" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_end) ?>">
+                    <input type="date" name="tgl_end" class="form-control" value="<?= htmlspecialchars($tgl_end) ?>">
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="small font-weight-bold text-sm">Status</label>
-                    <select name="status" class="form-control form-control-sm">
+                    <select name="status" class="form-control">
                         <option value="Pending"  <?= $status === 'Pending'  ? 'selected' : '' ?>>Pending</option>
                         <option value="Disetujui"<?= $status === 'Disetujui'? 'selected' : '' ?>>Disetujui</option>
                         <option value="Ditolak"  <?= $status === 'Ditolak'  ? 'selected' : '' ?>>Ditolak</option>
@@ -138,7 +138,7 @@ function status_badge_vp($s) {
                 </div>
                 <div class="col-md-4 mb-2">
                     <label class="small font-weight-bold text-sm">Cari</label>
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Kode / Barang / Tujuan / Pemohon" value="<?= htmlspecialchars($search) ?>">
+                    <input type="text" name="search" class="form-control" placeholder="Kode / Barang / Tujuan / Pemohon" value="<?= htmlspecialchars($search) ?>">
                 </div>
                 <div class="col-md-2 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Cari</button>
@@ -161,6 +161,7 @@ function status_badge_vp($s) {
                         <th>Kode Permintaan</th>
                         <th>Tanggal</th>
                         <th>Pemohon</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Nama Barang</th>
                         <th class="text-right">Jumlah</th>
                         <th class="text-right">Stok</th>
@@ -171,7 +172,7 @@ function status_badge_vp($s) {
                 <tbody>
                     <?php if ($total_data === 0): ?>
                         <tr>
-                            <td colspan="9" class="text-center text-muted py-4">Tidak ada data permintaan untuk filter yang dipilih.</td>
+                            <td colspan="10" class="text-center text-muted py-4">Tidak ada data permintaan untuk filter yang dipilih.</td>
                         </tr>
                     <?php else: ?>
                         <?php $no = $offset + 1; ?>
@@ -184,6 +185,15 @@ function status_badge_vp($s) {
                                 <td class="font-weight-bold"><?= htmlspecialchars($row['kode_permintaan']) ?></td>
                                 <td><?= format_indo_vp($row['tanggal_permintaan']) ?></td>
                                 <td><?= htmlspecialchars($row['nama_pemohon']) ?></td>
+                                <td class="text-center">
+                                    <?php if ($row['foto_barang'] !== null): ?>
+                                        <img src="<?= BASE_URL ?>/uploads/barang/<?= $row['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                    <?php else : ?>
+                                        <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                            Belum Ada Foto
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?= htmlspecialchars($row['nama_barang']) ?></td>
                                 <td class="text-right font-weight-bold"><?= number_format($row['jumlah_permintaan'], 0, ',', '.') ?></td>
                                 <td class="text-right <?= $stok_cls ?> font-weight-bold"><?= number_format($stok, 0, ',', '.') ?></td>

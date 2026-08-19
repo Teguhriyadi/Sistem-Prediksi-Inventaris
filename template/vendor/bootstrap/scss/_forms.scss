@@ -4,7 +4,7 @@
 // Textual form controls
 //
 
-.form-control {
+.form-control{
   display: block;
   width: 100%;
   height: $input-height;
@@ -63,12 +63,12 @@ input[type="date"],
 input[type="time"],
 input[type="datetime-local"],
 input[type="month"] {
-  &.form-control {
+  &.form-control{
     appearance: none; // Fix appearance for date inputs in Safari
   }
 }
 
-select.form-control {
+select.form-control{
   &:focus::-ms-value {
     // Suppress the nested default white text on blue background highlight given to
     // the selected option text when the (still closed) <select> receives focus
@@ -134,7 +134,7 @@ select.form-control {
   border: solid transparent;
   border-width: $input-border-width 0;
 
-  &.form-control-sm,
+  &.,
   &.form-control-lg {
     padding-right: 0;
     padding-left: 0;
@@ -149,7 +149,7 @@ select.form-control {
 //
 // Repeated in `_input_group.scss` to avoid Sass extend issues.
 
-.form-control-sm {
+. {
   height: $input-height-sm;
   padding: $input-padding-y-sm $input-padding-x-sm;
   @include font-size($input-font-size-sm);
@@ -166,14 +166,14 @@ select.form-control {
 }
 
 // stylelint-disable-next-line no-duplicate-selectors
-select.form-control {
+select.form-control{
   &[size],
   &[multiple] {
     height: auto;
   }
 }
 
-textarea.form-control {
+textarea.form-control{
   height: auto;
 }
 
@@ -303,7 +303,7 @@ textarea.form-control {
     }
 
     // Allow folks to *not* use `.form-group`
-    .form-control {
+    .form-control{
       display: inline-block;
       width: auto; // Prevent labels from stacking above inputs in `.form-group`
       vertical-align: middle;

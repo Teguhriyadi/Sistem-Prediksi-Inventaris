@@ -58,6 +58,7 @@ CREATE TABLE barang (
     stok_minimum    INT             NOT NULL DEFAULT 0,
     stok_maksimum   INT             NULL DEFAULT 0,
     deskripsi       TEXT            NULL,
+    foto_barang            VARCHAR(255)    NULL,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
                                     ON UPDATE CURRENT_TIMESTAMP,

@@ -340,9 +340,9 @@
                     closeOnSelect: true
                 });
 
-                /* Beri border select2 seragam form-control-sm */
+                /* Beri border select2 seragam  */
                 var $container = $sel.next('.select2-container');
-                if ($sel.hasClass('form-control-sm') || $sel.closest('.form-row').length) {
+                if ($sel.hasClass('') || $sel.closest('.form-row').length) {
                     $container.find('.select2-selection--single').css({
                         'height': 'calc(1.8125rem + 2px)',
                         'line-height': '1.5',

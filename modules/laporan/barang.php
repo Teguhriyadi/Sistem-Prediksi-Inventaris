@@ -51,7 +51,8 @@ while ($k = mysqli_fetch_assoc($res_kat)) $res_kat_print[] = $k;
 
 // Helper status stok: return array [label_text, css_class_badge]
 // buat badge warna hijau aman, kuning tipis, merah habis.
-function status_stok($stok, $stok_min) {
+function status_stok($stok, $stok_min)
+{
     if ($stok == 0) return ['Stok Habis', 'badge-stok-habis'];
     if ($stok <= $stok_min) return ['Stok Tipis', 'badge-stok-tipis'];
     return ['Aman', 'badge-stok-aman'];
@@ -63,7 +64,10 @@ function status_stok($stok, $stok_min) {
 $nama_tipe_filter = '';
 if ($id_tipe !== '') {
     foreach ($res_kat_print as $k) {
-        if ((string)$k['id'] === (string)$id_tipe) { $nama_tipe_filter = $k['nama_tipe']; break; }
+        if ((string)$k['id'] === (string)$id_tipe) {
+            $nama_tipe_filter = $k['nama_tipe'];
+            break;
+        }
     }
 }
 
@@ -101,7 +105,7 @@ mysqli_data_seek($result, 0);
         <div class="small text-muted">
             Dicetak: <?= date('d-m-Y H:i:s') ?>
             <?php if ($nama_tipe_filter): ?>· Tipe: <strong><?= htmlspecialchars($nama_tipe_filter) ?></strong><?php endif; ?>
-            <?php if ($search): ?>· Pencarian: <strong><?= htmlspecialchars($search) ?></strong><?php endif; ?>
+        <?php if ($search): ?>· Pencarian: <strong><?= htmlspecialchars($search) ?></strong><?php endif; ?>
         </div>
         <div class="small text-muted mt-1">
             Total Jenis Barang: <strong><?= count($barangDataPrint) ?></strong> ·
@@ -115,7 +119,7 @@ mysqli_data_seek($result, 0);
         <form method="GET" class="filter-form auto-submit mb-3 no-print d-print-none">
             <div class="row">
                 <div class="col-md-4 mb-2">
-                    <select name="id_tipe" class="form-control form-control-sm select2">
+                    <select name="id_tipe" class="form-control select2">
                         <option value="">Semua Tipe</option>
                         <?php foreach ($res_kat_print as $k): ?>
                             <option value="<?= $k['id'] ?>" <?= (string)$id_tipe === (string)$k['id'] ? 'selected' : '' ?>><?= htmlspecialchars($k['nama_tipe']) ?></option>
@@ -123,7 +127,7 @@ mysqli_data_seek($result, 0);
                     </select>
                 </div>
                 <div class="col-md-5 mb-2">
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode / nama barang..." value="<?= htmlspecialchars($search) ?>">
+                    <input type="text" name="search" class="form-control" placeholder="Cari kode / nama barang..." value="<?= htmlspecialchars($search) ?>">
                 </div>
                 <div class="col-md-3 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Filter</button>
@@ -136,6 +140,7 @@ mysqli_data_seek($result, 0);
                 <thead class="bg-light">
                     <tr>
                         <th>No</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
                         <th>Tipe</th>
@@ -147,7 +152,10 @@ mysqli_data_seek($result, 0);
                     </tr>
                 </thead>
                 <tbody>
-                    <?php $no = 1; $tstok = 0; $tnilaibeli = 0; $tnilaijual = 0; ?>
+                    <?php $no = 1;
+                    $tstok = 0;
+                    $tnilaibeli = 0;
+                    $tnilaijual = 0; ?>
                     <?php while ($row = mysqli_fetch_assoc($result)): ?>
                         <?php
                         [$label, $cls] = status_stok($row['stok'], $row['stok_minimum']);
@@ -157,6 +165,15 @@ mysqli_data_seek($result, 0);
                         ?>
                         <tr>
                             <td class="text-center"><?= $no++ ?></td>
+                            <td class="text-center">
+                                <?php if ($row['foto_barang'] !== null): ?>
+                                    <img src="<?= BASE_URL ?>/uploads/barang/<?= $row['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                <?php else : ?>
+                                    <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                        Belum Ada Foto
+                                    </span>
+                                <?php endif; ?>
+                            </td>
                             <td><?= htmlspecialchars($row['kode_barang']) ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></td>
                             <td><?= htmlspecialchars($row['nama_tipe'] ?: '-') ?></td>
@@ -168,10 +185,12 @@ mysqli_data_seek($result, 0);
                         </tr>
                     <?php endwhile; ?>
                     <?php if ($no === 1): ?>
-                        <tr><td colspan="11" class="text-center text-muted py-4">Tidak ada data barang.</td></tr>
+                        <tr>
+                            <td colspan="11" class="text-center text-muted py-4">Tidak ada data barang.</td>
+                        </tr>
                     <?php else: ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="5" class="text-right">TOTAL</td>
+                            <td colspan="6" class="text-right">TOTAL</td>
                             <td class="text-right text-primary"><?= number_format($tstok, 0, ',', '.') ?></td>
                             <td></td>
                             <td class="text-right">Rp<?= number_format($tnilaibeli, 0, ',', '.') ?></td>
@@ -250,8 +269,8 @@ mysqli_data_seek($result, 0);
                 <svg class="line-chart-svg" viewBox="0 0 <?= $W ?> <?= $H ?>" preserveAspectRatio="none">
                     <defs>
                         <linearGradient id="areaGradBarang" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#4e73df" stop-opacity="0.25"/>
-                            <stop offset="100%" stop-color="#4e73df" stop-opacity="0"/>
+                            <stop offset="0%" stop-color="#4e73df" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#4e73df" stop-opacity="0" />
                         </linearGradient>
                     </defs>
                     <?php foreach ($yLines as $yl): ?>
@@ -259,9 +278,9 @@ mysqli_data_seek($result, 0);
                         <text x="<?= $padL - 8 ?>" y="<?= $yl['y'] + 4 ?>" text-anchor="end" font-size="11" font-family="Arial, sans-serif" fill="#6e707e"><?= number_format($yl['val'], 0, ',', '.') ?></text>
                     <?php endforeach; ?>
                     <path d="<?= $areaPath ?>" fill="url(#areaGradBarang)" />
-                    <path d="<?= $linePath ?>" fill="none" stroke="#4e73df" stroke-width="2.5px" stroke-linejoin="round" stroke-linecap="round"/>
+                    <path d="<?= $linePath ?>" fill="none" stroke="#4e73df" stroke-width="2.5px" stroke-linejoin="round" stroke-linecap="round" />
                     <?php foreach ($pts as $p): ?>
-                        <circle cx="<?= $p[0] ?>" cy="<?= $p[1] ?>" r="3.2" fill="#fff" stroke="#4e73df" stroke-width="1.8"/>
+                        <circle cx="<?= $p[0] ?>" cy="<?= $p[1] ?>" r="3.2" fill="#fff" stroke="#4e73df" stroke-width="1.8" />
                         <text x="<?= $p[0] ?>" y="<?= $p[1] - 10 ?>" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#4e73df"><?= number_format($p[2], 0, ',', '.') ?></text>
                     <?php endforeach; ?>
                     <?php foreach ($xLabels as $xl): ?>

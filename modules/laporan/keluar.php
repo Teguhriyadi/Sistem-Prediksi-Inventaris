@@ -15,7 +15,7 @@ $where_sql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 // ---- DATA PRINT (SEMUA DATA TANPA LIMIT) ----
 // query join transaksi keluar sama buat ambil kode, nama barang.
 // laporan ga dipaginate, jadi result ini dipake buat screen view sama print sekaligus.
-$sql = "SELECT tk.*, b.kode_barang, b.nama_barang
+$sql = "SELECT tk.*, b.kode_barang, b.nama_barang, b.foto_barang
         FROM transaksi_keluar tk
         LEFT JOIN barang b ON b.id = tk.id_barang
         {$where_sql}
@@ -67,11 +67,11 @@ mysqli_data_seek($result, 0);
             <div class="row">
                 <div class="col-md-3 mb-2">
                     <label class="text-sm font-weight-bold">Tanggal Start</label>
-                    <input type="date" name="tgl_start" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_start) ?>">
+                    <input type="date" name="tgl_start" class="form-control" value="<?= htmlspecialchars($tgl_start) ?>">
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="text-sm font-weight-bold">Tanggal End</label>
-                    <input type="date" name="tgl_end" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_end) ?>">
+                    <input type="date" name="tgl_end" class="form-control" value="<?= htmlspecialchars($tgl_end) ?>">
                 </div>
                 <div class="col-md-6 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Tampilkan</button>
@@ -86,6 +86,7 @@ mysqli_data_seek($result, 0);
                         <th>No</th>
                         <th>Kode Transaksi</th>
                         <th>Tanggal</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Nama Barang</th>
                         <th class="text-right">Jumlah</th>
                         <th>Tujuan</th>
@@ -101,6 +102,15 @@ mysqli_data_seek($result, 0);
                             <td class="text-center"><?= $no++ ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['kode_transaksi']) ?></td>
                             <td><?= $fmt($row['tanggal_keluar']) ?></td>
+                            <td class="text-center">
+                                <?php if ($row['foto_barang'] !== null): ?>
+                                    <img src="<?= BASE_URL ?>/uploads/barang/<?= $row['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                <?php else : ?>
+                                    <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                        Belum Ada Foto
+                                    </span>
+                                <?php endif; ?>
+                            </td>
                             <td>
                                 <div class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></div>
                                 <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?></small>
@@ -115,7 +125,7 @@ mysqli_data_seek($result, 0);
                         <tr><td colspan="9" class="text-center text-muted py-4">Tidak ada data transaksi keluar di periode ini.</td></tr>
                     <?php else: ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="4" class="text-right">TOTAL BARANG KELUAR</td>
+                            <td colspan="5" class="text-right">TOTAL BARANG KELUAR</td>
                             <td class="text-right text-danger"><?= number_format($t_jumlah, 0, ',', '.') ?></td>
                             <td colspan="4"></td>
                         </tr>

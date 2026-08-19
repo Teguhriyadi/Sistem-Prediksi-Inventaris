@@ -1825,7 +1825,7 @@ pre code {
   border: 0;
 }
 
-.form-control {
+.form-control{
   display: block;
   width: 100%;
   height: calc(1.5em + 0.75rem + 2px);
@@ -1842,7 +1842,7 @@ pre code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .form-control {
+  .form-control{
     transition: none;
   }
 }
@@ -1898,7 +1898,7 @@ pre code {
 input[type="date"].form-control,
 input[type="time"].form-control,
 input[type="datetime-local"].form-control,
-input[type="month"].form-control {
+input[type="month"].form-control{
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -1950,12 +1950,12 @@ select.form-control:focus::-ms-value {
   border-width: 1px 0;
 }
 
-.form-control-plaintext.form-control-sm, .form-control-plaintext.form-control-lg {
+.form-control-plaintext., .form-control-plaintext.form-control-lg {
   padding-right: 0;
   padding-left: 0;
 }
 
-.form-control-sm {
+. {
   height: calc(1.5em + 0.5rem + 2px);
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
@@ -1975,7 +1975,7 @@ select.form-control[size], select.form-control[multiple] {
   height: auto;
 }
 
-textarea.form-control {
+textarea.form-control{
   height: auto;
 }
 
@@ -2272,7 +2272,7 @@ textarea.form-control {
     align-items: center;
     margin-bottom: 0;
   }
-  .form-inline .form-control {
+  .form-inline .form-control{
     display: inline-block;
     width: auto;
     vertical-align: middle;
@@ -3373,9 +3373,9 @@ input[type="button"].btn-block {
   margin-bottom: 0;
 }
 
-.input-group > .form-control + .form-control,
-.input-group > .form-control + .custom-select,
-.input-group > .form-control + .custom-file,
+.input-group > .form-control+ .form-control,
+.input-group > .form-control+ .custom-select,
+.input-group > .form-control+ .custom-file,
 .input-group > .form-control-plaintext + .form-control,
 .input-group > .form-control-plaintext + .custom-select,
 .input-group > .form-control-plaintext + .custom-file,

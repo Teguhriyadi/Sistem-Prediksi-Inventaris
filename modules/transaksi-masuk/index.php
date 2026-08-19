@@ -110,15 +110,15 @@ $search_text = $search ? 'Pencarian: "' . htmlspecialchars($search) . '"' : '';
             <div class="row">
                 <div class="col-md-3 mb-2">
                     <label class="small font-weight-bold text-sm">Tanggal Start</label>
-                    <input type="date" name="tgl_start" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_start) ?>">
+                    <input type="date" name="tgl_start" class="form-control" value="<?= htmlspecialchars($tgl_start) ?>">
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="small font-weight-bold text-sm">Tanggal End</label>
-                    <input type="date" name="tgl_end" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_end) ?>">
+                    <input type="date" name="tgl_end" class="form-control" value="<?= htmlspecialchars($tgl_end) ?>">
                 </div>
                 <div class="col-md-4 mb-2">
                     <label class="small font-weight-bold text-sm">Cari</label>
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Kode / Barang" value="<?= htmlspecialchars($search) ?>">
+                    <input type="text" name="search" class="form-control" placeholder="Kode / Barang" value="<?= htmlspecialchars($search) ?>">
                 </div>
                 <div class="col-md-2 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Cari</button>

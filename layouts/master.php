@@ -43,7 +43,8 @@ $uri = rtrim($uri, '/');
  * @param string|array $paths Path tunggal atau daftar path yang ingin dicocokkan.
  * @return bool Mengembalikan true jika URI cocok atau mengandung path tersebut.
  */
-function isActive($paths) {
+function isActive($paths)
+{
     global $uri;
     foreach ((array)$paths as $p) {
         if ($uri === $p || strpos($uri, $p) !== false) {
@@ -57,6 +58,7 @@ function isActive($paths) {
  * Variabel penanda apakah role pengguna saat ini adalah 'SPL' (Supervisor / Level tertentu).
  */
 $isSPL = ($role_user === 'SPL');
+
 ?>
 
 <!DOCTYPE html>
@@ -105,95 +107,98 @@ $isSPL = ($role_user === 'SPL');
             </li>
 
             <?php if ($isSPL): ?>
-            <hr class="sidebar-divider">
+                <hr class="sidebar-divider">
 
-            <div class="sidebar-heading">Data Master</div>
+                <div class="sidebar-heading">Data Master</div>
 
-            <li class="nav-item <?= isActive('/modules/tipe-barang') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/tipe-barang/index">
-                    <i class="fas fa-fw fa-tags"></i>
-                    <span>Tipe Barang</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/tipe-barang') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/tipe-barang/index">
+                        <i class="fas fa-fw fa-tags"></i>
+                        <span>Tipe Barang</span>
+                    </a>
+                </li>
 
-            <li class="nav-item <?= isActive('/modules/barang') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/barang/index">
-                    <i class="fas fa-fw fa-cubes"></i>
-                    <span>Data Barang</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/barang') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/barang/index">
+                        <i class="fas fa-fw fa-cubes"></i>
+                        <span>Data Barang</span>
+                    </a>
+                </li>
 
-            <hr class="sidebar-divider">
+                <hr class="sidebar-divider">
 
-            <div class="sidebar-heading">Transaksi</div>
+                <div class="sidebar-heading">Transaksi</div>
 
-            <li class="nav-item <?= isActive('/modules/transaksi-masuk') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/transaksi-masuk/index">
-                    <i class="fas fa-fw fa-box-open"></i>
-                    <span>Barang Masuk</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/transaksi-masuk') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/transaksi-masuk/index">
+                        <i class="fas fa-fw fa-box-open"></i>
+                        <span>Barang Masuk</span>
+                    </a>
+                </li>
 
-            <li class="nav-item <?= isActive('/modules/validasi-permintaan') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/validasi-permintaan/index">
-                    <i class="fas fa-fw fa-clipboard-check"></i>
-                    <span>Validasi Permintaan</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/validasi-permintaan') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/validasi-permintaan/index">
+                        <i class="fas fa-fw fa-clipboard-check"></i>
+                        <span>Validasi Permintaan</span>
+                    </a>
+                </li>
 
-            <li class="nav-item <?= isActive('/modules/transaksi-keluar') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/transaksi-keluar/index">
-                    <i class="fas fa-fw fa-dolly"></i>
-                    <span>Barang Keluar</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/transaksi-keluar') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/transaksi-keluar/index">
+                        <i class="fas fa-fw fa-dolly"></i>
+                        <span>Barang Keluar</span>
+                    </a>
+                </li>
 
-            <hr class="sidebar-divider">
+                <hr class="sidebar-divider">
 
-            <div class="sidebar-heading">Prediksi &amp; Laporan</div>
+                <div class="sidebar-heading">Prediksi &amp; Laporan</div>
 
-            <li class="nav-item <?= isActive('/modules/prediksi') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/prediksi/index">
-                    <i class="fas fa-fw fa-chart-line"></i>
-                    <span>Prediksi Stok (SMA)</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/prediksi') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/prediksi/index">
+                        <i class="fas fa-fw fa-chart-line"></i>
+                        <span>Prediksi Stok (SMA)</span>
+                    </a>
+                </li>
 
-            <li class="nav-item <?= isActive('/modules/laporan') ? 'active' : '' ?>">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#laporanMenu">
-                    <i class="fas fa-fw fa-file-alt"></i>
-                    <span>Laporan</span>
-                </a>
-                <div id="laporanMenu" class="collapse" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="<?= BASE_URL ?>/modules/laporan/barang">Data Barang</a>
-                        <a class="collapse-item" href="<?= BASE_URL ?>/modules/laporan/stok">Stok Bulanan</a>
-                        <a class="collapse-item" href="<?= BASE_URL ?>/modules/laporan/masuk">Barang Masuk</a>
-                        <a class="collapse-item" href="<?= BASE_URL ?>/modules/laporan/keluar">Barang Keluar</a>
+                <li class="nav-item <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/') !== false ? 'active' : '' ?>">
+                    <a class="nav-link <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/') !== false ? '' : 'collapsed' ?>" href="#" data-toggle="collapse" data-target="#laporanMenu"
+                        aria-expanded="<?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/') !== false ? 'true' : 'false' ?>" aria-controls="laporanMenu">
+                        <i class="fas fa-fw fa-file-alt"></i>
+                        <span>Laporan</span>
+                    </a>
+
+                    <!-- Submenu Dropdown -->
+                    <div id="laporanMenu" class="collapse <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/') !== false ? 'show' : '' ?>" data-parent="#accordionSidebar">
+                        <div class="bg-white py-2 collapse-inner rounded">
+                            <a class="collapse-item <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/barang') !== false ? 'active' : '' ?>" href="<?= BASE_URL ?>/modules/laporan/barang">Data Barang</a>
+                            <a class="collapse-item <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/stok') !== false ? 'active' : '' ?>" href="<?= BASE_URL ?>/modules/laporan/stok">Stok Bulanan</a>
+                            <a class="collapse-item <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/masuk') !== false ? 'active' : '' ?>" href="<?= BASE_URL ?>/modules/laporan/masuk">Barang Masuk</a>
+                            <a class="collapse-item <?= strpos($_SERVER['REQUEST_URI'], '/modules/laporan/keluar') !== false ? 'active' : '' ?>" href="<?= BASE_URL ?>/modules/laporan/keluar">Barang Keluar</a>
+                        </div>
                     </div>
-                </div>
-            </li>
+                </li>
 
-            <hr class="sidebar-divider">
-            <div class="sidebar-heading">Pengaturan</div>
+                <hr class="sidebar-divider">
+                <div class="sidebar-heading">Pengaturan</div>
 
-            <li class="nav-item <?= isActive('/modules/kelola-akun') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/kelola-akun/index">
-                    <i class="fas fa-fw fa-users-cog"></i>
-                    <span>Kelola Akun</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/kelola-akun') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/kelola-akun/index">
+                        <i class="fas fa-fw fa-users-cog"></i>
+                        <span>Kelola Akun</span>
+                    </a>
+                </li>
             <?php else: ?>
-            <hr class="sidebar-divider">
+                <hr class="sidebar-divider">
 
-            <div class="sidebar-heading">Menu Teknisi</div>
+                <div class="sidebar-heading">Menu Teknisi</div>
 
-            <li class="nav-item <?= isActive('/modules/permintaan-barang') ? 'active' : '' ?>">
-                <a class="nav-link" href="<?= BASE_URL ?>/modules/permintaan-barang/index">
-                    <i class="fas fa-fw fa-hand-holding"></i>
-                    <span>Permintaan Barang</span>
-                </a>
-            </li>
+                <li class="nav-item <?= isActive('/modules/permintaan-barang') ? 'active' : '' ?>">
+                    <a class="nav-link" href="<?= BASE_URL ?>/modules/permintaan-barang/index">
+                        <i class="fas fa-fw fa-hand-holding"></i>
+                        <span>Permintaan Barang</span>
+                    </a>
+                </li>
             <?php endif; ?>
 
             <hr class="sidebar-divider d-none d-md-block">
@@ -232,7 +237,7 @@ $isSPL = ($role_user === 'SPL');
                                     <span class="badge badge-primary badge-pill ml-1"><?= $role_user ?></span>
                                 </span>
                                 <div class="img-profile rounded-circle bg-primary d-inline-flex align-items-center justify-content-center text-white font-weight-bold"
-                                     style="width:2rem;height:2rem;">
+                                    style="width:2rem;height:2rem;">
                                     <?= $inisial ?>
                                 </div>
                             </a>
@@ -256,7 +261,7 @@ $isSPL = ($role_user === 'SPL');
 
                 <div class="container-fluid">
                     <?php if (isset($title)): ?>
-                    <h1 class="h3 mb-3 text-gray-800"><?= htmlspecialchars($title) ?></h1>
+                        <h1 class="h3 mb-3 text-gray-800"><?= htmlspecialchars($title) ?></h1>
                     <?php endif; ?>
 
                     <?= $content ?? '' ?>
@@ -330,7 +335,7 @@ $isSPL = ($role_user === 'SPL');
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="<?= BASE_URL ?>/assets/js/app.js"></script>
     <script>
-        $(document).on('click', '[data-delete]', function(e){
+        $(document).on('click', '[data-delete]', function(e) {
             e.preventDefault();
             var rawUrl = $(this).attr('data-delete');
             var hasIdParam = (rawUrl.indexOf('?') !== -1);
@@ -361,4 +366,5 @@ $isSPL = ($role_user === 'SPL');
         });
     </script>
 </body>
+
 </html>

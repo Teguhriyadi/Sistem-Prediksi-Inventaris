@@ -29,16 +29,16 @@ $deskripsi = $row['deskripsi'] ?? '';
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label class="small font-weight-bold">Kode Tipe <span class="text-danger">*</span></label>
-                            <input type="text" name="kode_tipe" class="form-control form-control-sm" value="<?= htmlspecialchars($kode_tipe) ?>" required>
+                            <input type="text" name="kode_tipe" class="form-control" value="<?= htmlspecialchars($kode_tipe) ?>" required>
                         </div>
                         <div class="form-group col-md-8">
                             <label class="small font-weight-bold">Nama Tipe <span class="text-danger">*</span></label>
-                            <input type="text" name="nama_tipe" class="form-control form-control-sm" value="<?= htmlspecialchars($nama_tipe) ?>" required>
+                            <input type="text" name="nama_tipe" class="form-control" value="<?= htmlspecialchars($nama_tipe) ?>" required>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="small font-weight-bold">Deskripsi</label>
-                        <textarea name="deskripsi" rows="3" class="form-control form-control-sm"><?= htmlspecialchars($deskripsi) ?></textarea>
+                        <textarea name="deskripsi" rows="3" class="form-control"><?= htmlspecialchars($deskripsi) ?></textarea>
                     </div>
                     <div class="form-group text-right mb-0">
                         <a href="<?= BASE_URL ?>/modules/tipe-barang/index" class="btn btn-secondary btn-sm">

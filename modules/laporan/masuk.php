@@ -8,7 +8,7 @@ if ($tgl_start) $where[] = "tm.tanggal_masuk >= '{$tgl_start}'";
 if ($tgl_end) $where[] = "tm.tanggal_masuk <= '{$tgl_end}'";
 $where_sql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
-$sql = "SELECT tm.*, b.kode_barang, b.nama_barang
+$sql = "SELECT tm.*, b.kode_barang, b.nama_barang, b.foto_barang
         FROM transaksi_masuk tm
         LEFT JOIN barang b ON b.id = tm.id_barang
         {$where_sql}
@@ -61,11 +61,11 @@ mysqli_data_seek($result, 0);
             <div class="row">
                 <div class="col-md-3 mb-2">
                     <label class="text-sm font-weight-bold">Tgl Start</label>
-                    <input type="date" name="tgl_start" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_start) ?>">
+                    <input type="date" name="tgl_start" class="form-control" value="<?= htmlspecialchars($tgl_start) ?>">
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="text-sm font-weight-bold">Tgl End</label>
-                    <input type="date" name="tgl_end" class="form-control form-control-sm" value="<?= htmlspecialchars($tgl_end) ?>">
+                    <input type="date" name="tgl_end" class="form-control" value="<?= htmlspecialchars($tgl_end) ?>">
                 </div>
                 <div class="col-md-6 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Tampilkan</button>
@@ -80,6 +80,7 @@ mysqli_data_seek($result, 0);
                         <th>No</th>
                         <th>Kode Transaksi</th>
                         <th>Tanggal</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Nama Barang</th>
                         <th class="text-right">Jumlah</th>
                         <th class="text-right">Harga Satuan</th>
@@ -98,6 +99,15 @@ mysqli_data_seek($result, 0);
                             <td><?= $no++ ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['kode_transaksi']) ?></td>
                             <td><?= $fmt($row['tanggal_masuk']) ?></td>
+                            <td class="text-center">
+                                <?php if ($row['foto_barang'] !== null): ?>
+                                    <img src="<?= BASE_URL ?>/uploads/barang/<?= $row['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                <?php else : ?>
+                                    <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                        Belum Ada Foto
+                                    </span>
+                                <?php endif; ?>
+                            </td>
                             <td>
                                 <div class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></div>
                                 <small class="text-muted"><?= htmlspecialchars($row['kode_barang']) ?></small>
@@ -112,7 +122,7 @@ mysqli_data_seek($result, 0);
                         <tr><td colspan="9" class="text-center text-muted py-4">Tidak ada data barang masuk pada periode ini.</td></tr>
                     <?php else: ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="4" class="text-right">TOTAL</td>
+                            <td colspan="5" class="text-right">TOTAL</td>
                             <td class="text-right"><?= number_format($t_jumlah, 0, ',', '.') ?></td>
                             <td colspan="2" class="text-right">Total Nilai</td>
                             <td class="text-right">Rp <?= number_format($t_total, 0, ',', '.') ?></td>

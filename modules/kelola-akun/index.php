@@ -111,7 +111,7 @@ function build_query($page_num) {
         <form method="GET" class="filter-form auto-submit mb-3 no-print d-print-none">
             <div class="row">
                 <div class="col-md-8 mb-2">
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari nama / username / email / telepon..." value="<?= htmlspecialchars($search) ?>">
+                    <input type="text" name="search" class="form-control" placeholder="Cari nama / username / email / telepon..." value="<?= htmlspecialchars($search) ?>">
                 </div>
                 <div class="col-md-4 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Cari</button>

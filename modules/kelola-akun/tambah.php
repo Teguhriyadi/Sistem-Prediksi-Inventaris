@@ -22,13 +22,13 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Nama Lengkap <span class="text-danger">*</span></label>
-                                <input type="text" name="nama_lengkap" class="form-control form-control-sm" required placeholder="Nama lengkap pengguna">
+                                <input type="text" name="nama_lengkap" class="form-control" required placeholder="Nama lengkap pengguna">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Username <span class="text-danger">*</span></label>
-                                <input type="text" name="username" class="form-control form-control-sm" required placeholder="Username untuk login">
+                                <input type="text" name="username" class="form-control" required placeholder="Username untuk login">
                             </div>
                         </div>
                     </div>
@@ -37,13 +37,13 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Email</label>
-                                <input type="email" name="email" class="form-control form-control-sm" placeholder="email@contoh.com">
+                                <input type="email" name="email" class="form-control" placeholder="email@contoh.com">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">No. Telepon</label>
-                                <input type="text" name="no_telepon" class="form-control form-control-sm" placeholder="08xx-xxxx-xxxx">
+                                <input type="text" name="no_telepon" class="form-control" placeholder="08xx-xxxx-xxxx">
                             </div>
                         </div>
                     </div>
@@ -52,7 +52,7 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Role <span class="text-danger">*</span></label>
-                                <select name="role" class="form-control form-control-sm select2" required>
+                                <select name="role" class="form-control select2" required>
                                     <option value="">-- Pilih Role --</option>
                                     <option value="SPL">SPL (Supervisor / Admin)</option>
                                     <option value="Teknisi">Teknisi</option>
@@ -62,7 +62,7 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Status <span class="text-danger">*</span></label>
-                                <select name="status" class="form-control form-control-sm select2" required>
+                                <select name="status" class="form-control select2" required>
                                     <option value="Aktif">Aktif</option>
                                     <option value="Nonaktif">Nonaktif</option>
                                 </select>
@@ -71,7 +71,7 @@ if (($_SESSION['user']['role'] ?? '') !== 'SPL') {
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="text-sm font-weight-bold">Password <span class="text-danger">*</span></label>
-                                <input type="password" name="password" class="form-control form-control-sm" required placeholder="Minimal 6 karakter">
+                                <input type="password" name="password" class="form-control" required placeholder="Minimal 6 karakter">
                                 <small class="text-muted">Default: password</small>
                             </div>
                         </div>

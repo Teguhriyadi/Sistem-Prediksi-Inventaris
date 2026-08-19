@@ -84,7 +84,7 @@ $filterText = implode(' | ', $filterInfo);
     <div class="card-body">
         <form method="GET" action="<?= BASE_URL ?>/modules/tipe-barang/index" class="mb-3 d-print-none">
             <div class="input-group">
-                <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode, nama, deskripsi..." value="<?= htmlspecialchars($search) ?>">
+                <input type="text" name="search" class="form-control" placeholder="Cari kode, nama, deskripsi..." value="<?= htmlspecialchars($search) ?>">
                 <div class="input-group-append">
                     <?php if ($search !== ''): ?>
                         <a href="<?= BASE_URL ?>/modules/tipe-barang/index" class="btn btn-outline-secondary btn-sm">

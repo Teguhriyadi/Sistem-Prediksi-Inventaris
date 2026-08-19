@@ -21,13 +21,13 @@ $res_barang = mysqli_query($conn, $sql_barang);
                 <div class="col-md-6">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Kode Transaksi</label>
-                        <input type="text" name="kode_transaksi" class="form-control form-control-sm" value="<?= htmlspecialchars($kode_transaksi) ?>" readonly>
+                        <input type="text" name="kode_transaksi" class="form-control" value="<?= htmlspecialchars($kode_transaksi) ?>" readonly>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Tanggal Keluar <span class="text-danger">*</span></label>
-                        <input type="date" name="tanggal_keluar" class="form-control form-control-sm" value="<?= $today ?>" required>
+                        <input type="date" name="tanggal_keluar" class="form-control" value="<?= $today ?>" required>
                     </div>
                 </div>
             </div>
@@ -36,7 +36,7 @@ $res_barang = mysqli_query($conn, $sql_barang);
                 <div class="col-md-12">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Barang <span class="text-danger">*</span></label>
-                        <select name="id_barang" class="form-control form-control-sm select2" id="id_barang_keluar" required>
+                        <select name="id_barang" class="form-control select2" id="id_barang_keluar" required>
                             <option value="">-- Pilih Barang --</option>
                             <?php while ($brg = mysqli_fetch_assoc($res_barang)): ?>
                                 <option value="<?= $brg['id'] ?>" data-stok="<?= $brg['stok'] ?>">
@@ -53,13 +53,13 @@ $res_barang = mysqli_query($conn, $sql_barang);
                 <div class="col-md-6">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Jumlah Keluar <span class="text-danger">*</span></label>
-                        <input type="number" name="jumlah_keluar" class="form-control form-control-sm" min="1" value="1" id="jumlah_keluar_input" required>
+                        <input type="number" name="jumlah_keluar" class="form-control" min="1" value="1" id="jumlah_keluar_input" required>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Tujuan</label>
-                        <input type="text" name="tujuan" class="form-control form-control-sm" placeholder="Lokasi / Area tujuan barang">
+                        <input type="text" name="tujuan" class="form-control" placeholder="Lokasi / Area tujuan barang">
                     </div>
                 </div>
             </div>
@@ -68,19 +68,19 @@ $res_barang = mysqli_query($conn, $sql_barang);
                 <div class="col-md-4">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Penerima</label>
-                        <input type="text" name="penerima" class="form-control form-control-sm" placeholder="Nama penerima barang">
+                        <input type="text" name="penerima" class="form-control" placeholder="Nama penerima barang">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">No. Permintaan</label>
-                        <input type="text" name="no_permintaan" class="form-control form-control-sm" placeholder="Nomor surat permintaan">
+                        <input type="text" name="no_permintaan" class="form-control" placeholder="Nomor surat permintaan">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Catatan</label>
-                        <input type="text" name="catatan" class="form-control form-control-sm" placeholder="Catatan tambahan">
+                        <input type="text" name="catatan" class="form-control" placeholder="Catatan tambahan">
                     </div>
                 </div>
             </div>

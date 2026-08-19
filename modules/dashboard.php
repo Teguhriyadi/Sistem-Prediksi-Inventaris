@@ -58,19 +58,21 @@ if ($roleAktif == "SPL"):
         </div>
 
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Nilai Stok</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">Rp<?= number_format($totalNilaiStok, 0, ',', '.') ?></div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-money-bill-wave fa-2x text-gray-300"></i>
+            <a href="<?= BASE_URL ?>/modules/validasi-permintaan/index?status=Pending" class="text-decoration-none">
+                <div class="card border-left-warning shadow h-100 py-2 card-hover">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Permintaan Pending</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= number_format($pmPendingAll, 0, ',', '.') ?></div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-hourglass-half fa-2x text-gray-300"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </a>
         </div>
 
         <div class="col-xl-3 col-md-6 mb-4">
@@ -107,26 +109,6 @@ if ($roleAktif == "SPL"):
     </div>
 
     <div class="row">
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="<?= BASE_URL ?>/modules/validasi-permintaan/index?status=Pending" class="text-decoration-none">
-                <div class="card border-left-warning shadow h-100 py-2 card-hover">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Permintaan Pending</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= number_format($pmPendingAll, 0, ',', '.') ?></div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fas fa-hourglass-half fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <div class="row">
         <div class="col-lg-6 mb-4">
             <div class="card shadow mb-4">
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
@@ -134,28 +116,62 @@ if ($roleAktif == "SPL"):
                 </div>
                 <div class="card-body">
                     <?php if (empty($barangMenipis)): ?>
-                        <div class="text-center text-gray-500 py-4 small">Tidak ada stok menipis.</div>
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                            <p class="small mb-0">Tidak ada stok menipis. Semua aman!</p>
+                        </div>
                     <?php else: ?>
                         <div class="table-responsive">
-                            <table class="table table-sm table-borderless mb-0">
+                            <table class="table table-hover align-middle mb-0">
                                 <tbody>
                                     <?php foreach ($barangMenipis as $idx => $b): ?>
                                         <tr>
-                                            <td class="align-middle" width="40">
-                                                <span class="text-gray-500 small"><?= $idx + 1 ?>.</span>
+                                            <!-- Nomor Urut -->
+                                            <td class="align-middle text-center text-muted font-weight-bold" width="35">
+                                                <?= $idx + 1 ?>
                                             </td>
-                                            <td class="align-middle">
-                                                <div class="font-weight-bold text-gray-800 small"><?= htmlspecialchars($b['nama_barang']) ?></div>
-                                                <div class="text-xs text-gray-500"><?= htmlspecialchars($b['kode_barang']) ?> · <?= htmlspecialchars($b['nama_tipe'] ?? '-') ?></div>
-                                            </td>
-                                            <td class="align-middle text-right">
+
+                                            <!-- Thumbnail Foto Barang -->
+                                            <td class="align-middle" width="55">
                                                 <?php
-                                                $badgeClass = 'warning';
-                                                if ($b['stok'] == 0) $badgeClass = 'danger';
+                                                $foto = $b['foto_barang'] ?? '';
+                                                $foto_path = __DIR__ . '/../uploads/barang/' . $foto;
+                                                if (!empty($foto) && file_exists($foto_path)):
                                                 ?>
-                                                <span class="badge badge-<?= $badgeClass ?> badge-pill">
-                                                    Stok: <?= $b['stok'] ?> / <?= $b['stok_minimum'] ?>
+                                                    <img src="<?= BASE_URL ?>/uploads/barang/<?= htmlspecialchars($foto) ?>" alt="Foto" class="rounded shadow-sm" style="width: 42px; height: 42px; object-fit: cover;">
+                                                <?php else: ?>
+                                                    <div class="bg-light rounded d-flex align-items-center justify-content-center text-secondary border" style="width: 42px; height: 42px;">
+                                                        <i class="fas fa-image fa-sm"></i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </td>
+
+                                            <!-- Informasi Nama & Kode Barang -->
+                                            <td class="align-middle">
+                                                <div class="font-weight-bold text-dark mb-0 text-truncate" style="max-width: 200px;">
+                                                    <?= htmlspecialchars($b['nama_barang']) ?>
+                                                </div>
+                                                <div class="text-xs text-muted">
+                                                    <span class="badge badge-light border text-dark font-weight-normal"><?= htmlspecialchars($b['kode_barang']) ?></span>
+                                                    <span class="mx-1">•</span>
+                                                    <?= htmlspecialchars($b['nama_tipe'] ?? '-') ?>
+                                                </div>
+                                            </td>
+
+                                            <!-- Badge Status Stok -->
+                                            <td class="align-middle text-right" width="130">
+                                                <?php
+                                                $isHabis = ($b['stok'] == 0);
+                                                $badgeClass = $isHabis ? 'badge-danger' : 'badge-warning text-dark';
+                                                $iconStatus = $isHabis ? 'fa-times-circle' : 'fa-exclamation-triangle';
+                                                ?>
+                                                <span class="badge <?= $badgeClass ?> badge-pill px-3 py-2 shadow-sm">
+                                                    <i class="fas <?= $iconStatus ?> mr-1"></i>
+                                                    <?= $isHabis ? 'Habis' : 'Stok: ' . $b['stok'] ?>
                                                 </span>
+                                                <div class="text-xs text-muted mt-1">
+                                                    Min: <strong><?= $b['stok_minimum'] ?></strong>
+                                                </div>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

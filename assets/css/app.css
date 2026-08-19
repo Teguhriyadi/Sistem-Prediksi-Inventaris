@@ -20,7 +20,7 @@
     font-size: 0.85rem !important;
 }
 
-.form-control-sm,
+.,
 .input-group-sm > .form-control,
 .input-group-sm > .input-group-prepend > .input-group-text,
 .input-group-sm > .input-group-append > .input-group-text,
@@ -726,7 +726,7 @@ body {
 }
 
 /* =====================================================
-   Select2 Overrides (cocok SB Admin 2 / Bootstrap 4, form-control-sm)
+   Select2 Overrides (cocok SB Admin 2 / Bootstrap 4, )
    ===================================================== */
 select.select2 {
     display: none !important;

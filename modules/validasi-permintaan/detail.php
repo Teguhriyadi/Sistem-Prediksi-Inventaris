@@ -10,7 +10,7 @@ if ($id <= 0) {
     redirect('/modules/validasi-permintaan/index');
 }
 
-$sql = "SELECT pb.*, b.nama_barang, b.stok, b.kode_barang, b.harga_beli,
+$sql = "SELECT pb.*, b.nama_barang, b.stok, b.kode_barang, b.harga_beli, b.foto_barang,
                u.nama_lengkap AS nama_pemohon, u.username AS username_pemohon,
                uv.nama_lengkap AS nama_validasi
         FROM permintaan_barang pb
@@ -151,7 +151,7 @@ function status_badge_vd($s) {
                 <form method="POST">
                     <div class="form-group">
                         <label class="text-sm font-weight-bold">Catatan Validasi (opsional)</label>
-                        <textarea name="catatan_validasi" rows="2" class="form-control form-control-sm" placeholder="Sampaikan catatan untuk pemohon (alasan ditolak / keterangan tambahan saat disetujui)"></textarea>
+                        <textarea name="catatan_validasi" rows="2" class="form-control" placeholder="Sampaikan catatan untuk pemohon (alasan ditolak / keterangan tambahan saat disetujui)"></textarea>
                     </div>
                     <div class="form-group mb-0 mt-3 d-flex flex-wrap gap-2">
                         <button type="submit" formaction="<?= BASE_URL ?>/process/validasi-permintaan/tolak?id=<?= $row['id'] ?>" class="btn btn-danger btn-sm mr-2 mb-2">
@@ -201,6 +201,27 @@ function status_badge_vd($s) {
     </div>
 
     <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-image mr-2"></i>Foto Barang</h6>
+            </div>
+            <div class="card-body text-center">
+                <?php 
+                $foto = $row['foto_barang'] ?? '';
+                $foto_path = __DIR__ . '/../../uploads/barang/' . $foto;
+                if (!empty($foto) && file_exists($foto_path)): 
+                ?>
+                    <img src="<?= BASE_URL ?>/uploads/barang/<?= htmlspecialchars($foto) ?>" alt="Foto Barang" class="img-fluid rounded shadow-sm mb-2" style="max-height: 220px; object-fit: contain;">
+                    <div class="small font-weight-bold text-dark"><?= htmlspecialchars($row['nama_barang']) ?></div>
+                <?php else: ?>
+                    <div class="bg-light rounded d-flex flex-column align-items-center justify-content-center text-muted border py-4">
+                        <i class="fas fa-box-open fa-3x mb-2 text-gray-400"></i>
+                        <span class="small">Tidak ada foto barang</span>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
         <div class="card shadow mb-4">
             <div class="card-header py-3">
                 <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-info-circle mr-2"></i>Panduan Validasi</h6>

@@ -152,7 +152,7 @@ function build_query($page_num) {
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="text-sm font-weight-bold">Pilih Barang</label>
-                    <select name="id_barang" class="form-control form-control-sm select2" required>
+                    <select name="id_barang" class="form-control select2" required>
                         <option value="">Semua Barang</option>
                         <?php foreach ($barang_list as $brg): ?>
                             <option value="<?= $brg['id'] ?>">
@@ -181,7 +181,7 @@ function build_query($page_num) {
                 </div>
                 <div class="col-md-3 mb-3">
                     <label class="text-sm font-weight-bold">Periode Target</label>
-                    <input type="month" name="periode_target" class="form-control form-control-sm" value="<?= date('Y-m', strtotime('+1 month')) ?>" required>
+                    <input type="month" name="periode_target" class="form-control" value="<?= date('Y-m', strtotime('+1 month')) ?>" required>
                 </div>
                 <div class="col-md-2 mb-3 d-flex align-items-end">
                     <button type="submit" name="hitung" class="btn btn-primary btn-sm">
@@ -292,7 +292,7 @@ function build_query($page_num) {
         <form method="GET" action="<?= BASE_URL ?>/modules/prediksi/index" class="filter-form auto-submit mb-3 no-print d-print-none">
             <div class="row">
                 <div class="col-md-5 mb-2">
-                    <select name="id_barang" class="form-control form-control-sm select2">
+                    <select name="id_barang" class="form-control select2">
                         <option value="">Semua Barang</option>
                         <?php while ($brg = mysqli_fetch_assoc($res_barang)): ?>
                             <option value="<?= $brg['id'] ?>" <?= (string)$id_barang_filter === (string)$brg['id'] ? 'selected' : '' ?>>
@@ -302,7 +302,7 @@ function build_query($page_num) {
                     </select>
                 </div>
                 <div class="col-md-5 mb-2">
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari nama barang..." value="<?= htmlspecialchars($search) ?>">
+                    <input type="text" name="search" class="form-control" placeholder="Cari nama barang..." value="<?= htmlspecialchars($search) ?>">
                 </div>
                 <div class="col-md-2 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-1"></i>Cari</button>

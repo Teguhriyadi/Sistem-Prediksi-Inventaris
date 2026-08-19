@@ -80,7 +80,7 @@
     }
   }
 
-  .form-control {
+  .form-control{
     @include form-validation-state-selector($state) {
       border-color: $color;
 
@@ -100,7 +100,7 @@
   }
 
   // stylelint-disable-next-line selector-no-qualifying-type
-  textarea.form-control {
+  textarea.form-control{
     @include form-validation-state-selector($state) {
       @if $enable-validation-icons {
         padding-right: $input-height-inner;

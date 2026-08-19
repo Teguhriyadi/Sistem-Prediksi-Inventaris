@@ -125,7 +125,7 @@ $filterText = implode(' | ', $filterInfo);
         <form method="GET" action="<?= BASE_URL ?>/modules/barang/index" class="mb-3 d-print-none">
             <div class="form-row">
                 <div class="form-group col-md-3 mb-0">
-                    <select name="filter_tipe" class="form-control form-control-sm select2">
+                    <select name="filter_tipe" class="form-control select2">
                         <option value="">Semua Tipe</option>
                         <?php foreach ($tipeList as $k): ?>
                             <option value="<?= $k['id'] ?>" <?= $filter_tipe == $k['id'] ? 'selected' : '' ?>>
@@ -136,7 +136,7 @@ $filterText = implode(' | ', $filterInfo);
                 </div>
                 <div class="form-group col-md mb-0">
                     <div class="input-group">
-                        <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari kode, nama, tipe..." value="<?= htmlspecialchars($search) ?>">
+                        <input type="text" name="search" class="form-control" placeholder="Cari kode, nama, tipe..." value="<?= htmlspecialchars($search) ?>">
                         <div class="input-group-append">
                             <?php if ($search !== '' || $filter_tipe !== ''): ?>
                                 <a href="<?= BASE_URL ?>/modules/barang/index" class="btn btn-outline-secondary btn-sm">
@@ -158,6 +158,7 @@ $filterText = implode(' | ', $filterInfo);
                     <tr>
                         <th width="40">#</th>
                         <th>Kode</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Nama Barang</th>
                         <th>Tipe</th>
                         <th class="text-center">Stok</th>
@@ -169,7 +170,7 @@ $filterText = implode(' | ', $filterInfo);
                 <tbody>
                     <?php if (empty($data)): ?>
                         <tr>
-                            <td colspan="8" class="text-center text-gray-500 py-4">Tidak ada data.</td>
+                            <td colspan="9" class="text-center text-gray-500 py-4">Tidak ada data.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($data as $b): ?>
@@ -181,6 +182,15 @@ $filterText = implode(' | ', $filterInfo);
                             <tr>
                                 <td><?= $no++ ?></td>
                                 <td class="font-weight-bold"><?= htmlspecialchars($b['kode_barang']) ?></td>
+                                <td class="text-center">
+                                    <?php if ($b['foto_barang'] !== null): ?>
+                                        <img src="<?= BASE_URL ?>/uploads/barang/<?= $b['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                    <?php else : ?>
+                                        <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                            Belum Ada Foto
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?= htmlspecialchars($b['nama_barang']) ?></td>
                                 <td class="small"><?= htmlspecialchars($b['nama_tipe'] ?? '-') ?></td>
                                 <td class="text-center">
@@ -209,6 +219,7 @@ $filterText = implode(' | ', $filterInfo);
                     <tr>
                         <th width="40">#</th>
                         <th>Kode</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Nama Barang</th>
                         <th>Tipe</th>
                         <th class="text-center">Stok</th>
@@ -219,13 +230,22 @@ $filterText = implode(' | ', $filterInfo);
                 <tbody>
                     <?php if (empty($printData)): ?>
                         <tr>
-                            <td colspan="7" class="text-center text-gray-500 py-4">Tidak ada data.</td>
+                            <td colspan="8" class="text-center text-gray-500 py-4">Tidak ada data.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($printData as $b): ?>
                             <tr>
                                 <td><?= $printNo++ ?></td>
                                 <td class="font-weight-bold"><?= htmlspecialchars($b['kode_barang']) ?></td>
+                                <td class="text-center">
+                                    <?php if ($b['foto_barang'] !== null): ?>
+                                        <img src="<?= BASE_URL ?>/uploads/barang/<?= $b['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 50px;">
+                                    <?php else : ?>
+                                        <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                            Belum Ada Foto
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?= htmlspecialchars($b['nama_barang']) ?></td>
                                 <td class="small"><?= htmlspecialchars($b['nama_tipe'] ?? '-') ?></td>
                                 <td class="text-center"><?= $b['stok'] ?></td>
@@ -234,7 +254,7 @@ $filterText = implode(' | ', $filterInfo);
                             </tr>
                         <?php endforeach; ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="4" class="text-right">Total</td>
+                            <td colspan="5" class="text-right">Total</td>
                             <td class="text-center"><?= $totalStok ?></td>
                             <td colspan="2"></td>
                         </tr>

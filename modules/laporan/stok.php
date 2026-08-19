@@ -9,7 +9,7 @@ $periode = $bulan . '-01';
 // where clause pake DATE_FORMAT(r.periode, '%Y-%m') biar cocok dengan format bulan dari input.
 // Join barang + tipe buat ambil nama barang, tipe.
 // Tanpa LIMIT soalnya laporan rekap stok harus lengkap waktu dicetak PDF.
-$sql = "SELECT r.*, b.kode_barang, b.nama_barang, k.nama_tipe
+$sql = "SELECT r.*, b.kode_barang, b.nama_barang, b.foto_barang, k.nama_tipe
         FROM riwayat_stok r
         LEFT JOIN barang b ON b.id = r.id_barang
         LEFT JOIN tipe_barang k ON k.id = b.id_tipe
@@ -68,7 +68,7 @@ $periodeBulan = $tgl_indo($bulan);
             <div class="row">
                 <div class="col-md-4 mb-2">
                     <label class="text-sm font-weight-bold">Pilih Bulan</label>
-                    <input type="month" name="bulan" class="form-control form-control-sm" value="<?= htmlspecialchars($bulan) ?>">
+                    <input type="month" name="bulan" class="form-control" value="<?= htmlspecialchars($bulan) ?>">
                 </div>
                 <div class="col-md-4 mb-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-sync mr-1"></i>Tampilkan</button>
@@ -81,6 +81,7 @@ $periodeBulan = $tgl_indo($bulan);
                 <thead class="bg-light">
                     <tr>
                         <th>No</th>
+                        <th class="text-center">Foto Barang</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
                         <th>Tipe</th>
@@ -101,6 +102,15 @@ $periodeBulan = $tgl_indo($bulan);
                         ?>
                         <tr>
                             <td class="text-center"><?= $no++ ?></td>
+                            <td class="text-center">
+                                <?php if ($row['foto_barang'] !== null): ?>
+                                    <img src="<?= BASE_URL ?>/uploads/barang/<?= $row['foto_barang'] ?>" alt="Foto Barang" class="img-fluid rounded" style="max-width: 30px;">
+                                <?php else : ?>
+                                    <span class="badge bg-danger text-white text-uppercase fw-bold">
+                                        Belum Ada Foto
+                                    </span>
+                                <?php endif; ?>
+                            </td>
                             <td><?= htmlspecialchars($row['kode_barang']) ?></td>
                             <td class="font-weight-bold"><?= htmlspecialchars($row['nama_barang']) ?></td>
                             <td><?= htmlspecialchars($row['nama_tipe'] ?: '-') ?></td>
@@ -114,7 +124,7 @@ $periodeBulan = $tgl_indo($bulan);
                         <tr><td colspan="9" class="text-center text-muted py-4">Belum ada riwayat stok pada periode ini. Lakukan transaksi masuk/keluar terlebih dahulu.</td></tr>
                     <?php else: ?>
                         <tr class="bg-light font-weight-bold">
-                            <td colspan="4" class="text-right">TOTAL</td>
+                            <td colspan="5" class="text-right">TOTAL</td>
                             <td class="text-right"><?= number_format($tb_awal, 0, ',', '.') ?></td>
                             <td class="text-right text-success">+<?= number_format($tb_masuk, 0, ',', '.') ?></td>
                             <td class="text-right text-danger">-<?= number_format($tb_keluar, 0, ',', '.') ?></td>
